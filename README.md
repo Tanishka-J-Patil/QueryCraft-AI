@@ -221,6 +221,3 @@ Open `benchmark/replay/index.html` in any modern web browser to explore:
 - [Evaluation Results](docs/RESULTS.md): Detailed accuracy, latency, and cost benchmarking results.
 
 ---
-
-## 📄 License
-MIT License. See [LICENSE](LICENSE) for details.
