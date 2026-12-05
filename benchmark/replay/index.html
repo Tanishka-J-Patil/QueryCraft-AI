@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QueryCraft AI — Benchmark Replay Viewer</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card-bg: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-hover: #0284c7;
+      --success: #22c55e;
+      --danger: #ef4444;
+      --code-bg: #0b1120;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 24px;
+    }
+    .header {
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 16px;
+    }
+    .header h1 { font-size: 24px; font-weight: 700; color: #fff; }
+    .header p { color: var(--text-muted); font-size: 14px; margin-top: 4px; }
+    .badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+    .badge-info { background: #0369a1; color: #e0f2fe; }
+    .badge-success { background: #15803d; color: #dcfce7; }
+    .badge-danger { background: #b91c1c; color: #fee2e2; }
+    
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-bottom: 24px; }
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+    }
+    .card h3 { font-size: 16px; margin-bottom: 8px; color: var(--accent); }
+    .stat { font-size: 28px; font-weight: 700; }
+    .stat-label { font-size: 13px; color: var(--text-muted); }
+
+    .picker-container { margin-bottom: 24px; }
+    select {
+      width: 100%;
+      background: var(--card-bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 10px 14px;
+      font-size: 14px;
+    }
+    
+    .tabs { display: flex; gap: 8px; margin-bottom: 16px; border-bottom: 1px solid var(--border); }
+    .tab-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      padding: 10px 16px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+      border-bottom: 2px solid transparent;
+    }
+    .tab-btn.active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+    
+    .strip {
+      display: flex;
+      gap: 16px;
+      background: var(--code-bg);
+      padding: 10px 14px;
+      border-radius: 6px;
+      font-size: 13px;
+      margin-bottom: 16px;
+      border: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .code-block {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 13px;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      margin-bottom: 16px;
+    }
+    .label { font-size: 12px; font-weight: 600; text-transform: uppercase; color: var(--text-muted); margin-bottom: 6px; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div style="display: flex; justify-content: space-between; align-items: center;">
+      <h1>QueryCraft AI — Benchmark Replay Viewer</h1>
+      <span class="badge badge-info">Benchmark Replay Only</span>
+    </div>
+    <p>Offline evaluation results on the Spider development split (manifest_75). Real generated SQL and execution comparison.</p>
+  </div>
+
+  <div class="grid" id="summary-grid">
+    <!-- Summary cards dynamically loaded -->
+  </div>
+
+  <div class="picker-container">
+    <label class="label" for="question-select">Select Evaluation Question:</label>
+    <select id="question-select"></select>
+  </div>
+
+  <div class="card" id="detail-card">
+    <div style="margin-bottom: 16px;">
+      <span class="badge badge-info" id="db-badge">Database</span>
+      <h2 style="font-size: 18px; margin-top: 8px;" id="q-text"></h2>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchConfig('A0')">A0 Direct Baseline</button>
+      <button class="tab-btn" onclick="switchConfig('A1')">A1 Fixed Pipeline</button>
+      <button class="tab-btn" onclick="switchConfig('A2')">A2 Cost-Aware Routing</button>
+    </div>
+
+    <div class="strip" id="metrics-strip">
+      <!-- Metrics dynamically loaded -->
+    </div>
+
+    <div class="label">Generated SQL:</div>
+    <div class="code-block" id="gen-sql-block"></div>
+
+    <div class="label">Gold SQL (Evaluator Only):</div>
+    <div class="code-block" id="gold-sql-block"></div>
+  </div>
+
+  <script>
+    let replayData = null;
+    let currentConfig = 'A0';
+    let currentQuestionIdx = 0;
+
+    async function loadData() {
+      try {
+        const resp = await fetch('data.json');
+        replayData = await resp.json();
+        renderSummary();
+        renderPicker();
+        renderCurrentQuestion();
+      } catch (err) {
+        console.error('Failed to load replay data:', err);
+      }
+    }
+
+    function renderSummary() {
+      const grid = document.getElementById('summary-grid');
+      grid.innerHTML = '';
+      for (const [cfg, s] of Object.entries(replayData.summary)) {
+        const div = document.createElement('div');
+        div.className = 'card';
+        div.innerHTML = `
+          <h3>Configuration ${cfg}</h3>
+          <div class="stat">${s.execution_accuracy}%</div>
+          <div class="stat-label">Execution Accuracy (${s.correct_count}/${s.total_questions})</div>
+          <div style="margin-top: 10px; font-size: 13px; color: #94a3b8;">
+            Success Rate: <strong>${s.execution_success_rate}%</strong> | Avg Latency: <strong>${s.avg_latency_ms}ms</strong>
+          </div>
+        `;
+        grid.appendChild(div);
+      }
+    }
+
+    function renderPicker() {
+      const sel = document.getElementById('question-select');
+      sel.innerHTML = '';
+      replayData.questions.forEach((q, idx) => {
+        const opt = document.createElement('option');
+        opt.value = idx;
+        opt.textContent = `[Q#${q.question_id}] (${q.db_id}) ${q.question}`;
+        sel.appendChild(opt);
+      });
+      sel.addEventListener('change', (e) => {
+        currentQuestionIdx = parseInt(e.target.value);
+        renderCurrentQuestion();
+      });
+    }
+
+    function switchConfig(cfg) {
+      currentConfig = cfg;
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.textContent.startsWith(cfg));
+      });
+      renderCurrentQuestion();
+    }
+
+    function renderCurrentQuestion() {
+      if (!replayData || !replayData.questions[currentQuestionIdx]) return;
+      const q = replayData.questions[currentQuestionIdx];
+      document.getElementById('db-badge').textContent = `DB: ${q.db_id}`;
+      document.getElementById('q-text').textContent = q.question;
+      document.getElementById('gold-sql-block').textContent = q.gold_sql;
+
+      const run = q.runs[currentConfig];
+      const strip = document.getElementById('metrics-strip');
+      const genSql = document.getElementById('gen-sql-block');
+
+      if (!run) {
+        strip.innerHTML = '<span>No run data available for this configuration.</span>';
+        genSql.textContent = 'N/A';
+        return;
+      }
+
+      const matchBadge = run.is_correct 
+        ? '<span class="badge badge-success">CORRECT (Matches Gold)</span>' 
+        : '<span class="badge badge-danger">INCORRECT</span>';
+
+      strip.innerHTML = `
+        <div>Status: ${matchBadge}</div>
+        <div>Model: <strong>${run.model_used}</strong></div>
+        <div>Rows: <strong>${run.row_count}</strong> (Gold: ${run.gold_row_count})</div>
+        <div>Latency: <strong>${run.latency_ms}ms</strong></div>
+        <div>Tokens: <strong>${run.tokens_used}</strong></div>
+      `;
+
+      genSql.textContent = run.generated_sql || 'No SQL generated';
+    }
+
+    loadData();
+  </script>
+</body>
+</html>

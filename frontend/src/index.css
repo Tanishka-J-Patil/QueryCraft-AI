@@ -1,0 +1,186 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --primary-bg: #F8FCFF;
+  --secondary-bg: #DCECF7;
+  --panel-bg: #EAF4FB;
+  --accent: #003049;
+  --input-bg: #FFFFFF;
+  --primary-text: #263746;
+  --secondary-text: #263746;
+  --border: #C9DFEF;
+}
+
+body {
+  margin: 0;
+  background-color: var(--primary-bg);
+  color: var(--primary-text);
+}
+
+/* Apply the palette to existing utility-based layouts without changing page structure. */
+[class~="bg-white"] {
+  background-color: var(--panel-bg) !important;
+}
+
+[class~="bg-slate-50"],
+[class~="bg-slate-100"],
+[class~="bg-gray-50"],
+[class~="bg-gray-100"],
+[class*="bg-red-50"],
+[class*="bg-red-100"],
+[class*="bg-amber-50"],
+[class*="bg-amber-100"],
+[class*="bg-emerald-50"],
+[class*="bg-emerald-100"] {
+  background-color: var(--secondary-bg) !important;
+}
+
+[class~="text-slate-900"],
+[class~="text-slate-800"],
+[class~="text-slate-700"],
+[class~="text-gray-900"],
+[class~="text-gray-800"],
+[class~="text-gray-700"],
+[class~="text-[#2D2835]"] {
+  color: var(--primary-text) !important;
+}
+
+[class~="text-slate-600"],
+[class~="text-slate-500"],
+[class~="text-slate-400"],
+[class~="text-gray-600"],
+[class~="text-gray-500"],
+[class~="text-gray-400"],
+[class*="text-red-"],
+[class*="text-amber-"],
+[class*="text-emerald-"] {
+  color: var(--secondary-text) !important;
+}
+
+[class*="border-slate-"],
+[class*="border-gray-"],
+[class*="border-red-"],
+[class*="border-amber-"],
+[class*="border-emerald-"],
+[class~="border-[#E8E2F0]"] {
+  border-color: var(--border) !important;
+}
+
+[class~="bg-blue-50"],
+[class~="bg-blue-100"],
+[class~="bg-[#F3EFF8]"],
+[class~="hover:bg-[#F3EFF8]"]:hover {
+  background-color: var(--secondary-bg) !important;
+}
+
+[class~="bg-blue-600"],
+[class~="bg-blue-700"],
+[class~="bg-emerald-600"],
+[class~="bg-red-600"],
+[class~="bg-[#716184]"] {
+  background-color: var(--accent) !important;
+  color: #F8FCFF !important;
+}
+
+[class~="text-blue-700"],
+[class~="text-[#66547F]"],
+[class~="text-[#5C4D71]"],
+[class~="hover:text-[#493D5A]"]:hover {
+  color: var(--accent) !important;
+}
+
+[class~="bg-[#F7F4FC]"] {
+  background-color: var(--primary-bg) !important;
+}
+
+[class~="text-[#493D5A]"] {
+  color: var(--primary-text) !important;
+}
+
+[class~="bg-[#1F2937]"],
+[class~="bg-slate-900"] {
+  background-color: var(--primary-bg) !important;
+}
+
+.sql-query {
+  color: #003B57 !important;
+}
+
+.suggested-question,
+.suggested-question:hover,
+.suggested-question:focus,
+.suggested-question:focus-visible,
+.suggested-question:active {
+  color: #003B57 !important;
+}
+
+[class~="border-slate-700"],
+[class~="border-slate-800"] {
+  border-color: var(--border) !important;
+}
+
+[class~="text-white"] {
+  color: var(--primary-text);
+}
+
+button,
+select,
+input,
+textarea {
+  background-color: var(--input-bg);
+  color: var(--primary-text);
+}
+
+button[class~="bg-blue-600"],
+button[class~="bg-blue-700"],
+button[class~="bg-emerald-600"],
+button[class~="bg-red-600"],
+button[class~="bg-[#716184]"] {
+  color: #F8FCFF !important;
+}
+
+[class*="bg-red-500"],
+[class*="bg-amber-500"],
+[class*="bg-emerald-500"] {
+  background-color: var(--accent) !important;
+}
+
+.recharts-cartesian-grid line,
+.recharts-cartesian-axis-line,
+.recharts-cartesian-axis-tick-line {
+  stroke: var(--border) !important;
+}
+
+.recharts-text {
+  fill: var(--secondary-text) !important;
+}
+
+.recharts-bar-rectangle path {
+  fill: var(--accent) !important;
+}
+
+.recharts-default-tooltip {
+  background-color: var(--panel-bg) !important;
+  border-color: var(--border) !important;
+  color: var(--primary-text) !important;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--panel-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}

@@ -1,0 +1,32 @@
+{
+  "A0": {
+    "total_questions": 75,
+    "executed_count": 49,
+    "execution_success_rate": 65.3,
+    "correct_count": 42,
+    "execution_accuracy": 56.0,
+    "avg_latency_ms": 1737.1,
+    "total_tokens": 48721,
+    "avg_tokens": 649.6
+  },
+  "A1": {
+    "total_questions": 75,
+    "executed_count": 72,
+    "execution_success_rate": 96.0,
+    "correct_count": 27,
+    "execution_accuracy": 36.0,
+    "avg_latency_ms": 7345.3,
+    "total_tokens": 40742,
+    "avg_tokens": 543.2
+  },
+  "A2": {
+    "total_questions": 75,
+    "executed_count": 75,
+    "execution_success_rate": 100.0,
+    "correct_count": 32,
+    "execution_accuracy": 42.7,
+    "avg_latency_ms": 4263.1,
+    "total_tokens": 36392,
+    "avg_tokens": 485.2
+  }
+}

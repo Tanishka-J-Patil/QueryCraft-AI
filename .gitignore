@@ -1,0 +1,47 @@
+# Secrets and environment
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Data (Spider dataset, SQLite files, usage ledger)
+data/
+
+# SQLite WAL / shared memory files
+*.sqlite-wal
+*.sqlite-shm
+
+# Logs and coverage
+*.log
+.coverage
+htmlcov/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Build artifacts
+dist/
+build/
+*.egg-info/
+
+
+# Node.js dependencies
+node_modules/
+**/node_modules/

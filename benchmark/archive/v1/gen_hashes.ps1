@@ -1,0 +1,2 @@
+$outFile = Join-Path -Path (Split-Path -Parent $MyInvocation.MyCommand.Path) -ChildPath 'SHA256SUMS'
+Get-ChildItem -Recurse -File -Path '.' | ForEach-Object { $hash = Get-FileHash -Algorithm SHA256 -Path $_.FullName; "$($hash.Hash)  $($_.FullName)" } | Set-Content -Encoding ASCII $outFile

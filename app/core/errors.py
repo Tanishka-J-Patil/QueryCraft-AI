@@ -1,0 +1,29 @@
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from enum import Enum
+
+
+class ErrorCode(str, Enum):
+    INVALID_SQL = "INVALID_SQL"
+    UNSAFE_SQL = "UNSAFE_SQL"
+    UNKNOWN_TABLE_OR_COLUMN = "UNKNOWN_TABLE_OR_COLUMN"
+    QUERY_TIMEOUT = "QUERY_TIMEOUT"
+    ROW_LIMIT_REACHED = "ROW_LIMIT_REACHED"
+    DATABASE_NOT_FOUND = "DATABASE_NOT_FOUND"
+    DATABASE_READ_ERROR = "DATABASE_READ_ERROR"
+    MODEL_RATE_LIMIT = "MODEL_RATE_LIMIT"
+    MODEL_DAILY_QUOTA = "MODEL_DAILY_QUOTA"
+    MODEL_AUTH_ERROR = "MODEL_AUTH_ERROR"
+    MODEL_UNAVAILABLE = "MODEL_UNAVAILABLE"
+    MODEL_PROVIDER_ERROR = "MODEL_PROVIDER_ERROR"
+    INTENT_UNCLEAR = "INTENT_UNCLEAR"
+    SCHEMA_CANNOT_ANSWER = "SCHEMA_CANNOT_ANSWER"
+    PLANNER_FAILED = "PLANNER_FAILED"
+
+
+@dataclass
+class AppError(Exception):
+    code: ErrorCode
+    message: str
+    details: dict | None = None

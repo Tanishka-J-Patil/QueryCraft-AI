@@ -1,0 +1,3344 @@
+{
+  "metadata": {
+    "version": "final",
+    "created_at": "2026-12-04T15:31:44.829503+00:00"
+  },
+  "summary": {
+    "A0": {
+      "total_questions": 75,
+      "executed_count": 74,
+      "execution_success_rate": 98.7,
+      "correct_count": 56,
+      "execution_accuracy": 74.7,
+      "avg_latency_ms": 791.8,
+      "total_tokens": 46089,
+      "avg_tokens": 614.5
+    },
+    "A1": {
+      "total_questions": 75,
+      "executed_count": 75,
+      "execution_success_rate": 100.0,
+      "correct_count": 58,
+      "execution_accuracy": 77.3,
+      "avg_latency_ms": 5903.9,
+      "total_tokens": 120250,
+      "avg_tokens": 1603.3
+    },
+    "A2": {
+      "total_questions": 75,
+      "executed_count": 75,
+      "execution_success_rate": 100.0,
+      "correct_count": 57,
+      "execution_accuracy": 76.0,
+      "avg_latency_ms": 3189.4,
+      "total_tokens": 119731,
+      "avg_tokens": 1596.4
+    },
+    "metadata": {
+      "version": "final",
+      "created_at": "2026-12-04T15:31:44.829503+00:00"
+    }
+  },
+  "questions": [
+    {
+      "question_id": 13,
+      "db_id": "concert_singer",
+      "question": "What are all the song names by singers who are older than average?",
+      "gold_sql": "SELECT song_name FROM singer WHERE age  >  (SELECT avg(age) FROM singer)",
+      "runs": {
+        "A0": {
+          "generated_sql": "SELECT s.Song_Name\nFROM singer s\nWHERE s.Age > (SELECT AVG(Age) FROM singer) LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-20b",
+          "is_correct": true,
+          "latency_ms": 2295.96,
+          "tokens_used": 532,
+          "row_count": 3,
+          "gold_row_count": 3,
+          "error_code": null,
+          "error_message": null
+        },
+        "A1": {
+          "generated_sql": "SELECT Song_Name\nFROM singer\nWHERE Age > (SELECT AVG(Age) FROM singer) LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-120b",
+          "is_correct": true,
+          "latency_ms": 3548.23,
+          "tokens_used": 1598,
+          "row_count": 3,
+          "gold_row_count": 3,
+          "error_code": null,
+          "error_message": null
+        },
+        "A2": {
+          "generated_sql": "SELECT Song_Name\nFROM singer\nWHERE Age > (SELECT AVG(Age) FROM singer) LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-120b",
+          "is_correct": true,
+          "latency_ms": 3580.75,
+          "tokens_used": 1593,
+          "row_count": 3,
+          "gold_row_count": 3,
+          "error_code": null,
+          "error_message": null
+        }
+      }
+    },
+    {
+      "question_id": 51,
+      "db_id": "pets_1",
+      "question": "Find number of pets owned by students who are older than 20.",
+      "gold_sql": "SELECT count(*) FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid  =  T2.stuid WHERE T1.age  >  20",
+      "runs": {
+        "A0": {
+          "generated_sql": "SELECT COUNT(*) FROM Has_Pet hp JOIN Student s ON hp.StuID = s.StuID WHERE s.Age > 20 LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-20b",
+          "is_correct": true,
+          "latency_ms": 825.29,
+          "tokens_used": 529,
+          "row_count": 1,
+          "gold_row_count": 1,
+          "error_code": null,
+          "error_message": null
+        },
+        "A1": {
+          "generated_sql": "SELECT COUNT(*) \nFROM Student \nJOIN Has_Pet USING (StuID) \nWHERE Age > 20 LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-120b",
+          "is_correct": true,
+          "latency_ms": 2295.4,
+          "tokens_used": 1559,
+          "row_count": 1,
+          "gold_row_count": 1,
+          "error_code": null,
+          "error_message": null
+        },
+        "A2": {
+          "generated_sql": "SELECT COUNT(*) \nFROM Student \nJOIN Has_Pet USING (StuID) \nWHERE Age > 20 LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-120b",
+          "is_correct": true,
+          "latency_ms": 2383.69,
+          "tokens_used": 1554,
+          "row_count": 1,
+          "gold_row_count": 1,
+          "error_code": null,
+          "error_message": null
+        }
+      }
+    },
+    {
+      "question_id": 54,
+      "db_id": "pets_1",
+      "question": "How many dog pets are raised by female students?",
+      "gold_sql": "SELECT count(*) FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid  =  T2.stuid JOIN pets AS T3 ON T2.petid  =  T3.petid WHERE T1.sex  =  'F' AND T3.pettype  =  'dog'",
+      "runs": {
+        "A0": {
+          "generated_sql": "SELECT COUNT(*) AS dog_count\nFROM Has_Pet hp\nJOIN Pets p ON hp.PetID = p.PetID\nJOIN Student s ON hp.StuID = s.StuID\nWHERE p.PetType = 'dog' AND s.Sex = 'F' LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-20b",
+          "is_correct": true,
+          "latency_ms": 659.84,
+          "tokens_used": 533,
+          "row_count": 1,
+          "gold_row_count": 1,
+          "error_code": null,
+          "error_message": null
+        },
+        "A1": {
+          "generated_sql": "SELECT COUNT(*) \nFROM Pets \nJOIN Has_Pet ON Pets.PetID = Has_Pet.PetID \nJOIN Student ON Student.StuID = Has_Pet.StuID \nWHERE Pets.PetType = 'dog' \n  AND Student.Sex = 'F' LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-120b",
+          "is_correct": true,
+          "latency_ms": 2282.37,
+          "tokens_used": 1611,
+          "row_count": 1,
+          "gold_row_count": 1,
+          "error_code": null,
+          "error_message": null
+        },
+        "A2": {
+          "generated_sql": "SELECT COUNT(*) \nFROM Pets \nJOIN Has_Pet ON Pets.PetID = Has_Pet.PetID \nJOIN Student ON Student.StuID = Has_Pet.StuID \nWHERE Pets.PetType = 'dog' \n  AND Student.Sex = 'F' LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-120b",
+          "is_correct": true,
+          "latency_ms": 2482.61,
+          "tokens_used": 1642,
+          "row_count": 1,
+          "gold_row_count": 1,
+          "error_code": null,
+          "error_message": null
+        }
+      }
+    },
+    {
+      "question_id": 61,
+      "db_id": "pets_1",
+      "question": "Find the major and age of students who do not have a cat pet.",
+      "gold_sql": "SELECT major ,  age FROM student WHERE stuid NOT IN (SELECT T1.stuid FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid  =  T2.stuid JOIN pets AS T3 ON T3.petid  =  T2.petid WHERE T3.pettype  =  'cat')",
+      "runs": {
+        "A0": {
+          "generated_sql": "SELECT s.Major, s.Age\nFROM Student s\nWHERE NOT EXISTS (\n    SELECT 1\n    FROM Has_Pet hp\n    JOIN Pets p ON hp.PetID = p.PetID\n    WHERE hp.StuID = s.StuID\n      AND p.PetType = 'cat'\n) LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-20b",
+          "is_correct": true,
+          "latency_ms": 685.1,
+          "tokens_used": 552,
+          "row_count": 33,
+          "gold_row_count": 33,
+          "error_code": null,
+          "error_message": null
+        },
+        "A1": {
+          "generated_sql": "SELECT Student.Major, Student.Age\nFROM Student\nWHERE Student.StuID NOT IN (\n    SELECT Has_Pet.StuID\n    FROM Has_Pet\n    JOIN Pets ON Pets.PetID = Has_Pet.PetID\n    WHERE Pets.PetType = 'cat'\n) LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-120b",
+          "is_correct": true,
+          "latency_ms": 2192.59,
+          "tokens_used": 1727,
+          "row_count": 33,
+          "gold_row_count": 33,
+          "error_code": null,
+          "error_message": null
+        },
+        "A2": {
+          "generated_sql": "SELECT s.Major, s.Age\nFROM Student s\nWHERE NOT EXISTS (\n    SELECT 1\n    FROM Has_Pet hp\n    JOIN Pets p ON hp.PetID = p.PetID\n    WHERE hp.StuID = s.StuID\n      AND p.PetType = 'cat'\n) LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-120b",
+          "is_correct": true,
+          "latency_ms": 2608.85,
+          "tokens_used": 1787,
+          "row_count": 33,
+          "gold_row_count": 33,
+          "error_code": null,
+          "error_message": null
+        }
+      }
+    },
+    {
+      "question_id": 65,
+      "db_id": "pets_1",
+      "question": "Find the first name and age of students who have a dog but do not have a cat as a pet.",
+      "gold_sql": "SELECT T1.fname ,  T1.age FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid  =  T2.stuid JOIN pets AS T3 ON T3.petid  =  T2.petid WHERE T3.pettype  =  'dog' AND T1.stuid NOT IN (SELECT T1.stuid FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid  =  T2.stuid JOIN pets AS T3 ON T3.petid  =  T2.petid WHERE T3.pettype  =  'cat')",
+      "runs": {
+        "A0": {
+          "generated_sql": "SELECT s.Fname, s.Age\nFROM Student s\nWHERE EXISTS (\n    SELECT 1\n    FROM Has_Pet hp\n    JOIN Pets p ON hp.PetID = p.PetID\n    WHERE hp.StuID = s.StuID\n      AND p.PetType = 'dog'\n)\nAND NOT EXISTS (\n    SELECT 1\n    FROM Has_Pet hp2\n    JOIN Pets p2 ON hp2.PetID = p2.PetID\n    WHERE hp2.StuID = s.StuID\n      AND p2.PetType = 'cat'\n) LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-20b",
+          "is_correct": false,
+          "latency_ms": 725.24,
+          "tokens_used": 612,
+          "row_count": 1,
+          "gold_row_count": 2,
+          "error_code": null,
+          "error_message": null
+        },
+        "A1": {
+          "generated_sql": "SELECT s.Fname, s.Age\nFROM Student s\nJOIN Has_Pet hp ON s.StuID = hp.StuID\nJOIN Pets p ON hp.PetID = p.PetID\nWHERE p.PetType = 'dog'\n  AND NOT EXISTS (\n      SELECT 1\n      FROM Has_Pet hp2\n      JOIN Pets p2 ON hp2.PetID = p2.PetID\n      WHERE hp2.StuID = s.StuID\n        AND p2.PetType = 'cat'\n  ) LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-120b",
+          "is_correct": true,
+          "latency_ms": 2300.55,
+          "tokens_used": 1885,
+          "row_count": 2,
+          "gold_row_count": 2,
+          "error_code": null,
+          "error_message": null
+        },
+        "A2": {
+          "generated_sql": "SELECT s.Fname, s.Age\nFROM Student s\nJOIN Has_Pet hp ON s.StuID = hp.StuID\nJOIN Pets p ON hp.PetID = p.PetID\nWHERE p.PetType = 'dog'\n  AND NOT EXISTS (\n      SELECT 1\n      FROM Has_Pet hp2\n      JOIN Pets p2 ON hp2.PetID = p2.PetID\n      WHERE hp2.StuID = s.StuID\n        AND p2.PetType = 'cat'\n  ) LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-120b",
+          "is_correct": true,
+          "latency_ms": 3015.18,
+          "tokens_used": 1760,
+          "row_count": 2,
+          "gold_row_count": 2,
+          "error_code": null,
+          "error_message": null
+        }
+      }
+    },
+    {
+      "question_id": 88,
+      "db_id": "car_1",
+      "question": "What is the number of continents?",
+      "gold_sql": "SELECT count(*) FROM CONTINENTS;",
+      "runs": {
+        "A0": {
+          "generated_sql": "SELECT COUNT(*) FROM continents LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-20b",
+          "is_correct": true,
+          "latency_ms": 704.43,
+          "tokens_used": 534,
+          "row_count": 1,
+          "gold_row_count": 1,
+          "error_code": null,
+          "error_message": null
+        },
+        "A1": {
+          "generated_sql": "SELECT COUNT(*) FROM continents LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-120b",
+          "is_correct": true,
+          "latency_ms": 1575.77,
+          "tokens_used": 1265,
+          "row_count": 1,
+          "gold_row_count": 1,
+          "error_code": null,
+          "error_message": null
+        },
+        "A2": {
+          "generated_sql": "SELECT COUNT(*) FROM continents LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-20b",
+          "is_correct": true,
+          "latency_ms": 1461.92,
+          "tokens_used": 1224,
+          "row_count": 1,
+          "gold_row_count": 1,
+          "error_code": null,
+          "error_message": null
+        }
+      }
+    },
+    {
+      "question_id": 93,
+      "db_id": "car_1",
+      "question": "How many models does each car maker produce? List maker full name, id and the number.",
+      "gold_sql": "SELECT T1.FullName ,  T1.Id ,  count(*) FROM CAR_MAKERS AS T1 JOIN MODEL_LIST AS T2 ON T1.Id  =  T2.Maker GROUP BY T1.Id;",
+      "runs": {
+        "A0": {
+          "generated_sql": "SELECT\n    car_makers.FullName,\n    car_makers.Id,\n    COUNT(model_list.ModelId) AS model_count\nFROM\n    car_makers\nLEFT JOIN\n    model_list\n    ON model_list.Maker = car_makers.Id\nGROUP BY\n    car_makers.Id,\n    car_makers.FullName LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-20b",
+          "is_correct": true,
+          "latency_ms": 558.37,
+          "tokens_used": 644,
+          "row_count": 22,
+          "gold_row_count": 22,
+          "error_code": null,
+          "error_message": null
+        },
+        "A1": {
+          "generated_sql": "SELECT\n    car_makers.FullName,\n    car_makers.Id,\n    COUNT(model_list.Model) AS model_count\nFROM\n    car_makers\nJOIN\n    model_list ON model_list.Maker = car_makers.Id\nGROUP BY\n    car_makers.Id,\n    car_makers.FullName LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-120b",
+          "is_correct": true,
+          "latency_ms": 3219.67,
+          "tokens_used": 1697,
+          "row_count": 22,
+          "gold_row_count": 22,
+          "error_code": null,
+          "error_message": null
+        },
+        "A2": {
+          "generated_sql": "SELECT\n    car_makers.FullName,\n    car_makers.Id,\n    COUNT(DISTINCT model_list.Model) AS model_count\nFROM\n    car_makers\nJOIN\n    model_list ON model_list.Maker = car_makers.Id\nGROUP BY\n    car_makers.Id,\n    car_makers.FullName LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-120b",
+          "is_correct": true,
+          "latency_ms": 2504.64,
+          "tokens_used": 1807,
+          "row_count": 22,
+          "gold_row_count": 22,
+          "error_code": null,
+          "error_message": null
+        }
+      }
+    },
+    {
+      "question_id": 114,
+      "db_id": "car_1",
+      "question": "What is the number of makers of care in France?",
+      "gold_sql": "SELECT count(*) FROM CAR_MAKERS AS T1 JOIN COUNTRIES AS T2 ON T1.Country  =  T2.CountryId WHERE T2.CountryName  =  'france';",
+      "runs": {
+        "A0": {
+          "generated_sql": "SELECT COUNT(DISTINCT car_makers.Id)\nFROM car_makers\nJOIN countries ON car_makers.Country = countries.CountryId\nWHERE countries.CountryName = 'France' LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-20b",
+          "is_correct": false,
+          "latency_ms": 684.81,
+          "tokens_used": 623,
+          "row_count": 1,
+          "gold_row_count": 1,
+          "error_code": null,
+          "error_message": null
+        },
+        "A1": {
+          "generated_sql": "SELECT COUNT(*) \nFROM car_makers \nJOIN countries ON countries.CountryId = car_makers.Country \nWHERE countries.CountryName = 'France' LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-120b",
+          "is_correct": false,
+          "latency_ms": 9866.04,
+          "tokens_used": 1505,
+          "row_count": 1,
+          "gold_row_count": 1,
+          "error_code": null,
+          "error_message": null
+        },
+        "A2": {
+          "generated_sql": "SELECT COUNT(car_makers.Id) AS maker_count\nFROM car_makers\nJOIN countries ON car_makers.Country = countries.CountryId\nWHERE countries.CountryName = 'France' LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-20b",
+          "is_correct": false,
+          "latency_ms": 1685.92,
+          "tokens_used": 1443,
+          "row_count": 1,
+          "gold_row_count": 1,
+          "error_code": null,
+          "error_message": null
+        }
+      }
+    },
+    {
+      "question_id": 135,
+      "db_id": "car_1",
+      "question": "What is the average horsepower of the cars before 1980?",
+      "gold_sql": "SELECT avg(horsepower) FROM CARS_DATA WHERE YEAR  <  1980;",
+      "runs": {
+        "A0": {
+          "generated_sql": "SELECT AVG(CAST(Horsepower AS REAL)) AS avg_horsepower\nFROM cars_data\nWHERE Year < 1980 LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-20b",
+          "is_correct": true,
+          "latency_ms": 592.07,
+          "tokens_used": 587,
+          "row_count": 1,
+          "gold_row_count": 1,
+          "error_code": null,
+          "error_message": null
+        },
+        "A1": {
+          "generated_sql": "SELECT AVG(Horsepower) AS average_horsepower\nFROM cars_data\nWHERE Year < 1980 LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-120b",
+          "is_correct": true,
+          "latency_ms": 9480.7,
+          "tokens_used": 1576,
+          "row_count": 1,
+          "gold_row_count": 1,
+          "error_code": null,
+          "error_message": null
+        },
+        "A2": {
+          "generated_sql": "SELECT AVG(Horsepower) FROM cars_data WHERE Year < 1980 LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-20b",
+          "is_correct": true,
+          "latency_ms": 1196.51,
+          "tokens_used": 1461,
+          "row_count": 1,
+          "gold_row_count": 1,
+          "error_code": null,
+          "error_message": null
+        }
+      }
+    },
+    {
+      "question_id": 142,
+      "db_id": "car_1",
+      "question": "What model has the most different versions?",
+      "gold_sql": "SELECT Model FROM CAR_NAMES GROUP BY Model ORDER BY count(*) DESC LIMIT 1;",
+      "runs": {
+        "A0": {
+          "generated_sql": "SELECT Model, COUNT(*) AS version_count\nFROM car_names\nGROUP BY Model\nORDER BY version_count DESC\nLIMIT 1",
+          "status": "success",
+          "model_used": "openai/gpt-oss-20b",
+          "is_correct": false,
+          "latency_ms": 680.97,
+          "tokens_used": 621,
+          "row_count": 1,
+          "gold_row_count": 1,
+          "error_code": null,
+          "error_message": null
+        },
+        "A1": {
+          "generated_sql": "SELECT model_list.Model\nFROM model_list\nGROUP BY model_list.Model\nORDER BY COUNT(DISTINCT model_list.ModelId) DESC\nLIMIT 1",
+          "status": "success",
+          "model_used": "openai/gpt-oss-120b",
+          "is_correct": false,
+          "latency_ms": 10376.17,
+          "tokens_used": 1512,
+          "row_count": 1,
+          "gold_row_count": 1,
+          "error_code": null,
+          "error_message": null
+        },
+        "A2": {
+          "generated_sql": "SELECT Model\nFROM model_list\nGROUP BY Model\nORDER BY COUNT(DISTINCT ModelId) DESC\nLIMIT 1",
+          "status": "success",
+          "model_used": "openai/gpt-oss-120b",
+          "is_correct": false,
+          "latency_ms": 2794.74,
+          "tokens_used": 1517,
+          "row_count": 1,
+          "gold_row_count": 1,
+          "error_code": null,
+          "error_message": null
+        }
+      }
+    },
+    {
+      "question_id": 146,
+      "db_id": "car_1",
+      "question": "In 1980, how many cars were made?",
+      "gold_sql": "SELECT count(*) FROM CARS_DATA WHERE YEAR  =  1980;",
+      "runs": {
+        "A0": {
+          "generated_sql": "SELECT COUNT(*) FROM cars_data WHERE Year = 1980 LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-20b",
+          "is_correct": true,
+          "latency_ms": 708.69,
+          "tokens_used": 561,
+          "row_count": 1,
+          "gold_row_count": 1,
+          "error_code": null,
+          "error_message": null
+        },
+        "A1": {
+          "generated_sql": "SELECT COUNT(*) FROM cars_data WHERE Year = 1980 LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-120b",
+          "is_correct": true,
+          "latency_ms": 8336.73,
+          "tokens_used": 1472,
+          "row_count": 1,
+          "gold_row_count": 1,
+          "error_code": null,
+          "error_message": null
+        },
+        "A2": {
+          "generated_sql": "SELECT COUNT(*) FROM cars_data WHERE Year = 1980 LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-20b",
+          "is_correct": true,
+          "latency_ms": 1054.32,
+          "tokens_used": 1405,
+          "row_count": 1,
+          "gold_row_count": 1,
+          "error_code": null,
+          "error_message": null
+        }
+      }
+    },
+    {
+      "question_id": 161,
+      "db_id": "car_1",
+      "question": "How many countries has more than 2 car makers ?",
+      "gold_sql": "select count(*) from countries as t1 join car_makers as t2 on t1.countryid  =  t2.country group by t1.countryid having count(*)  >  2",
+      "runs": {
+        "A0": {
+          "generated_sql": "SELECT COUNT(*) AS country_count\nFROM (\n    SELECT Country\n    FROM car_makers\n    GROUP BY Country\n    HAVING COUNT(DISTINCT Id) > 2\n) LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-20b",
+          "is_correct": false,
+          "latency_ms": 727.5,
+          "tokens_used": 668,
+          "row_count": 1,
+          "gold_row_count": 4,
+          "error_code": null,
+          "error_message": null
+        },
+        "A1": {
+          "generated_sql": "SELECT COUNT(*) AS country_count\nFROM (\n    SELECT c.CountryId\n    FROM car_makers cm\n    JOIN countries c ON cm.Country = c.CountryId\n    GROUP BY c.CountryId\n    HAVING COUNT(DISTINCT cm.Id) > 2\n) LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-120b",
+          "is_correct": false,
+          "latency_ms": 11615.65,
+          "tokens_used": 1781,
+          "row_count": 1,
+          "gold_row_count": 4,
+          "error_code": null,
+          "error_message": null
+        },
+        "A2": {
+          "generated_sql": "SELECT COUNT(*) AS country_count\nFROM (\n    SELECT c.CountryId\n    FROM car_makers cm\n    JOIN countries c ON cm.Country = c.CountryId\n    GROUP BY c.CountryId\n    HAVING COUNT(DISTINCT cm.Id) > 2\n) LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-120b",
+          "is_correct": false,
+          "latency_ms": 2293.32,
+          "tokens_used": 1797,
+          "row_count": 1,
+          "gold_row_count": 4,
+          "error_code": null,
+          "error_message": null
+        }
+      }
+    },
+    {
+      "question_id": 163,
+      "db_id": "car_1",
+      "question": "How many cars has over 6 cylinders?",
+      "gold_sql": "SELECT COUNT(*) FROM CARS_DATA WHERE Cylinders  >  6;",
+      "runs": {
+        "A0": {
+          "generated_sql": "SELECT COUNT(*) AS num_cars\nFROM cars_data\nWHERE Cylinders > 6 LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-20b",
+          "is_correct": true,
+          "latency_ms": 570.1,
+          "tokens_used": 553,
+          "row_count": 1,
+          "gold_row_count": 1,
+          "error_code": null,
+          "error_message": null
+        },
+        "A1": {
+          "generated_sql": "SELECT COUNT(*) FROM cars_data WHERE Cylinders > 6 LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-120b",
+          "is_correct": true,
+          "latency_ms": 4852.16,
+          "tokens_used": 1435,
+          "row_count": 1,
+          "gold_row_count": 1,
+          "error_code": null,
+          "error_message": null
+        },
+        "A2": {
+          "generated_sql": "SELECT COUNT(*) FROM cars_data WHERE Cylinders > 6 LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-20b",
+          "is_correct": true,
+          "latency_ms": 1161.45,
+          "tokens_used": 1395,
+          "row_count": 1,
+          "gold_row_count": 1,
+          "error_code": null,
+          "error_message": null
+        }
+      }
+    },
+    {
+      "question_id": 178,
+      "db_id": "car_1",
+      "question": "What are the ids and names of all countries that either have more than 3 car makers or produce fiat model ?",
+      "gold_sql": "select t1.countryid ,  t1.countryname from countries as t1 join car_makers as t2 on t1.countryid  =  t2.country group by t1.countryid having count(*)  >  3 union select t1.countryid ,  t1.countryname from countries as t1 join car_makers as t2 on t1.countryid  =  t2.country join model_list as t3 on t2.id  =  t3.maker where t3.model  =  'fiat';",
+      "runs": {
+        "A0": {
+          "generated_sql": "SELECT DISTINCT c.CountryId, c.CountryName\nFROM countries c\nWHERE EXISTS (\n    SELECT 1\n    FROM car_makers m\n    WHERE m.Country = c.CountryId\n    GROUP BY m.Country\n    HAVING COUNT(*) > 3\n)\nOR EXISTS (\n    SELECT 1\n    FROM car_makers m\n    JOIN model_list ml ON ml.Maker = m.Id\n    WHERE m.Country = c.CountryId\n      AND ml.Model = 'fiat'\n) LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-20b",
+          "is_correct": true,
+          "latency_ms": 694.07,
+          "tokens_used": 677,
+          "row_count": 4,
+          "gold_row_count": 4,
+          "error_code": null,
+          "error_message": null
+        },
+        "A1": {
+          "generated_sql": "SELECT c.CountryId, c.CountryName\nFROM countries c\nJOIN car_makers m ON c.CountryId = m.Country\nGROUP BY c.CountryId, c.CountryName\nHAVING COUNT(DISTINCT m.Id) > 3\nUNION\nSELECT DISTINCT c.CountryId, c.CountryName\nFROM countries c\nJOIN car_makers m ON c.CountryId = m.Country\nWHERE m.Maker = 'Fiat' LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-120b",
+          "is_correct": false,
+          "latency_ms": 10997.62,
+          "tokens_used": 2546,
+          "row_count": 3,
+          "gold_row_count": 4,
+          "error_code": null,
+          "error_message": null
+        },
+        "A2": {
+          "generated_sql": "SELECT c.CountryId, c.CountryName\nFROM countries c\nWHERE c.CountryId IN (\n    SELECT cm.Country\n    FROM car_makers cm\n    GROUP BY cm.Country\n    HAVING COUNT(DISTINCT cm.Id) > 3\n)\nUNION\nSELECT c.CountryId, c.CountryName\nFROM countries c\nJOIN car_makers cm ON c.CountryId = cm.Country\nJOIN model_list ml ON ml.Maker = cm.Id\nWHERE ml.Model = 'fiat' LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-120b",
+          "is_correct": true,
+          "latency_ms": 5069.17,
+          "tokens_used": 2350,
+          "row_count": 4,
+          "gold_row_count": 4,
+          "error_code": null,
+          "error_message": null
+        }
+      }
+    },
+    {
+      "question_id": 189,
+      "db_id": "flight_2",
+      "question": "How many airports do we have?",
+      "gold_sql": "SELECT count(*) FROM AIRPORTS",
+      "runs": {
+        "A0": {
+          "generated_sql": "SELECT COUNT(*) FROM airports LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-20b",
+          "is_correct": true,
+          "latency_ms": 542.06,
+          "tokens_used": 442,
+          "row_count": 1,
+          "gold_row_count": 1,
+          "error_code": null,
+          "error_message": null
+        },
+        "A1": {
+          "generated_sql": "SELECT COUNT(*) FROM airports LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-120b",
+          "is_correct": true,
+          "latency_ms": 12537.03,
+          "tokens_used": 1191,
+          "row_count": 1,
+          "gold_row_count": 1,
+          "error_code": null,
+          "error_message": null
+        },
+        "A2": {
+          "generated_sql": "SELECT COUNT(*) FROM airports LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-20b",
+          "is_correct": true,
+          "latency_ms": 1353.36,
+          "tokens_used": 1220,
+          "row_count": 1,
+          "gold_row_count": 1,
+          "error_code": null,
+          "error_message": null
+        }
+      }
+    },
+    {
+      "question_id": 191,
+      "db_id": "flight_2",
+      "question": "How many flights do we have?",
+      "gold_sql": "SELECT count(*) FROM FLIGHTS",
+      "runs": {
+        "A0": {
+          "generated_sql": "SELECT COUNT(*) FROM flights LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-20b",
+          "is_correct": true,
+          "latency_ms": 431.37,
+          "tokens_used": 442,
+          "row_count": 1,
+          "gold_row_count": 1,
+          "error_code": null,
+          "error_message": null
+        },
+        "A1": {
+          "generated_sql": "SELECT COUNT(*) FROM flights LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-120b",
+          "is_correct": true,
+          "latency_ms": 4439.5,
+          "tokens_used": 1693,
+          "row_count": 1,
+          "gold_row_count": 1,
+          "error_code": null,
+          "error_message": null
+        },
+        "A2": {
+          "generated_sql": "SELECT COUNT(*) FROM flights LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-20b",
+          "is_correct": true,
+          "latency_ms": 1373.53,
+          "tokens_used": 1213,
+          "row_count": 1,
+          "gold_row_count": 1,
+          "error_code": null,
+          "error_message": null
+        }
+      }
+    },
+    {
+      "question_id": 198,
+      "db_id": "flight_2",
+      "question": "Give the city and country for the Alton airport.",
+      "gold_sql": "SELECT City ,  Country FROM AIRPORTS WHERE AirportName  =  \"Alton\"",
+      "runs": {
+        "A0": {
+          "generated_sql": "SELECT City, Country\nFROM airports\nWHERE AirportName LIKE '%Alton%' LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-20b",
+          "is_correct": false,
+          "latency_ms": 654.64,
+          "tokens_used": 491,
+          "row_count": 1,
+          "gold_row_count": 0,
+          "error_code": null,
+          "error_message": null
+        },
+        "A1": {
+          "generated_sql": "SELECT City, Country\nFROM airports\nWHERE AirportName = 'Alton' LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-120b",
+          "is_correct": true,
+          "latency_ms": 7423.1,
+          "tokens_used": 1368,
+          "row_count": 0,
+          "gold_row_count": 0,
+          "error_code": null,
+          "error_message": null
+        },
+        "A2": {
+          "generated_sql": "SELECT City, Country FROM airports WHERE AirportName = 'Alton' LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-20b",
+          "is_correct": true,
+          "latency_ms": 1471.84,
+          "tokens_used": 1307,
+          "row_count": 0,
+          "gold_row_count": 0,
+          "error_code": null,
+          "error_message": null
+        }
+      }
+    },
+    {
+      "question_id": 206,
+      "db_id": "flight_2",
+      "question": "Count the number of flights into ATO.",
+      "gold_sql": "SELECT count(*) FROM FLIGHTS WHERE DestAirport  =  \"ATO\"",
+      "runs": {
+        "A0": {
+          "generated_sql": "SELECT COUNT(*) AS flight_count\nFROM flights\nWHERE DestAirport = 'ATO' LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-20b",
+          "is_correct": true,
+          "latency_ms": 572.76,
+          "tokens_used": 460,
+          "row_count": 1,
+          "gold_row_count": 1,
+          "error_code": null,
+          "error_message": null
+        },
+        "A1": {
+          "generated_sql": "SELECT COUNT(*) FROM flights WHERE DestAirport = 'ATO' LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-120b",
+          "is_correct": true,
+          "latency_ms": 8314.97,
+          "tokens_used": 1428,
+          "row_count": 1,
+          "gold_row_count": 1,
+          "error_code": null,
+          "error_message": null
+        },
+        "A2": {
+          "generated_sql": "SELECT COUNT(*) FROM flights WHERE DestAirport = 'ATO' LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-20b",
+          "is_correct": true,
+          "latency_ms": 1477.95,
+          "tokens_used": 1284,
+          "row_count": 1,
+          "gold_row_count": 1,
+          "error_code": null,
+          "error_message": null
+        }
+      }
+    },
+    {
+      "question_id": 209,
+      "db_id": "flight_2",
+      "question": "How many flights arriving in Aberdeen city?",
+      "gold_sql": "SELECT count(*) FROM FLIGHTS AS T1 JOIN AIRPORTS AS T2 ON T1.DestAirport  =  T2.AirportCode WHERE T2.City  =  \"Aberdeen\"",
+      "runs": {
+        "A0": {
+          "generated_sql": "SELECT COUNT(*) AS flight_count\nFROM flights f\nJOIN airports a ON f.DestAirport = a.AirportCode\nWHERE a.City = 'Aberdeen' LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-20b",
+          "is_correct": true,
+          "latency_ms": 710.83,
+          "tokens_used": 486,
+          "row_count": 1,
+          "gold_row_count": 1,
+          "error_code": null,
+          "error_message": null
+        },
+        "A1": {
+          "generated_sql": "SELECT COUNT(*) \nFROM flights \nJOIN airports ON flights.DestAirport = airports.AirportCode \nWHERE airports.City = 'Aberdeen' LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-120b",
+          "is_correct": true,
+          "latency_ms": 8770.99,
+          "tokens_used": 1413,
+          "row_count": 1,
+          "gold_row_count": 1,
+          "error_code": null,
+          "error_message": null
+        },
+        "A2": {
+          "generated_sql": "SELECT COUNT(*) \nFROM flights \nJOIN airports ON flights.DestAirport = airports.AirportCode \nWHERE airports.City = 'Aberdeen' LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-120b",
+          "is_correct": true,
+          "latency_ms": 1885.74,
+          "tokens_used": 1400,
+          "row_count": 1,
+          "gold_row_count": 1,
+          "error_code": null,
+          "error_message": null
+        }
+      }
+    },
+    {
+      "question_id": 228,
+      "db_id": "flight_2",
+      "question": "Give the code of the airport with the least flights.",
+      "gold_sql": "SELECT T1.AirportCode FROM AIRPORTS AS T1 JOIN FLIGHTS AS T2 ON T1.AirportCode  =  T2.DestAirport OR T1.AirportCode  =  T2.SourceAirport GROUP BY T1.AirportCode ORDER BY count(*) LIMIT 1",
+      "runs": {
+        "A0": {
+          "generated_sql": "SELECT AirportCode\nFROM (\n    SELECT SourceAirport AS AirportCode, COUNT(*) AS cnt\n    FROM flights\n    GROUP BY SourceAirport\n    UNION ALL\n    SELECT DestAirport AS AirportCode, COUNT(*) AS cnt\n    FROM flights\n    GROUP BY DestAirport\n) AS all_counts\nGROUP BY AirportCode\nORDER BY SUM(cnt) ASC\nLIMIT 1",
+          "status": "success",
+          "model_used": "openai/gpt-oss-20b",
+          "is_correct": false,
+          "latency_ms": 573.79,
+          "tokens_used": 545,
+          "row_count": 1,
+          "gold_row_count": 0,
+          "error_code": null,
+          "error_message": null
+        },
+        "A1": {
+          "generated_sql": "SELECT a.AirportCode\nFROM airports AS a\nLEFT JOIN flights AS f ON f.DestAirport = a.AirportCode\nGROUP BY a.AirportCode\nORDER BY COUNT(f.FlightNo) ASC\nLIMIT 1",
+          "status": "success",
+          "model_used": "openai/gpt-oss-120b",
+          "is_correct": false,
+          "latency_ms": 3219.5,
+          "tokens_used": 1645,
+          "row_count": 1,
+          "gold_row_count": 0,
+          "error_code": null,
+          "error_message": null
+        },
+        "A2": {
+          "generated_sql": "SELECT airports.AirportCode\nFROM airports\nJOIN flights ON flights.DestAirport = airports.AirportCode\nGROUP BY airports.AirportCode\nORDER BY COUNT(*) ASC\nLIMIT 1",
+          "status": "success",
+          "model_used": "openai/gpt-oss-20b",
+          "is_correct": true,
+          "latency_ms": 1677.6,
+          "tokens_used": 1446,
+          "row_count": 0,
+          "gold_row_count": 0,
+          "error_code": null,
+          "error_message": null
+        }
+      }
+    },
+    {
+      "question_id": 255,
+      "db_id": "flight_2",
+      "question": "Find the number of flights landing in the city of Aberdeen or Abilene.",
+      "gold_sql": "SELECT count(*) FROM Flights AS T1 JOIN Airports AS T2 ON T1.DestAirport  =  T2.AirportCode WHERE T2.city  =  \"Aberdeen\" OR T2.city  =  \"Abilene\"",
+      "runs": {
+        "A0": {
+          "generated_sql": "SELECT COUNT(*) AS flight_count\nFROM flights f\nJOIN airports a ON f.DestAirport = a.AirportCode\nWHERE a.City IN ('Aberdeen', 'Abilene') LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-20b",
+          "is_correct": true,
+          "latency_ms": 784.05,
+          "tokens_used": 541,
+          "row_count": 1,
+          "gold_row_count": 1,
+          "error_code": null,
+          "error_message": null
+        },
+        "A1": {
+          "generated_sql": "SELECT COUNT(*) AS flight_count\nFROM flights\nJOIN airports ON flights.DestAirport = airports.AirportCode\nWHERE airports.City = 'Aberdeen' OR airports.City = 'Abilene' LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-120b",
+          "is_correct": true,
+          "latency_ms": 7814.42,
+          "tokens_used": 1466,
+          "row_count": 1,
+          "gold_row_count": 1,
+          "error_code": null,
+          "error_message": null
+        },
+        "A2": {
+          "generated_sql": "SELECT COUNT(*) AS flight_count\nFROM flights\nJOIN airports ON flights.DestAirport = airports.AirportCode\nWHERE airports.City = 'Aberdeen' OR airports.City = 'Abilene' LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-120b",
+          "is_correct": true,
+          "latency_ms": 1788.56,
+          "tokens_used": 1467,
+          "row_count": 1,
+          "gold_row_count": 1,
+          "error_code": null,
+          "error_message": null
+        }
+      }
+    },
+    {
+      "question_id": 285,
+      "db_id": "employee_hire_evaluation",
+      "question": "Find the name of the shops that do not hire any employee.",
+      "gold_sql": "SELECT name FROM shop WHERE shop_id NOT IN (SELECT shop_id FROM hiring)",
+      "runs": {
+        "A0": {
+          "generated_sql": "SELECT s.Name\nFROM shop s\nLEFT JOIN hiring h ON s.Shop_ID = h.Shop_ID\nWHERE h.Employee_ID IS NULL LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-20b",
+          "is_correct": true,
+          "latency_ms": 385.46,
+          "tokens_used": 498,
+          "row_count": 3,
+          "gold_row_count": 3,
+          "error_code": null,
+          "error_message": null
+        },
+        "A1": {
+          "generated_sql": "SELECT shop.Name\nFROM shop\nLEFT JOIN hiring ON shop.Shop_ID = hiring.Shop_ID\nWHERE hiring.Employee_ID IS NULL LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-120b",
+          "is_correct": true,
+          "latency_ms": 7221.29,
+          "tokens_used": 1536,
+          "row_count": 3,
+          "gold_row_count": 3,
+          "error_code": null,
+          "error_message": null
+        },
+        "A2": {
+          "generated_sql": "SELECT shop.Name\nFROM shop\nWHERE shop.Shop_ID NOT IN (SELECT hiring.Shop_ID FROM hiring) LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-120b",
+          "is_correct": true,
+          "latency_ms": 2219.05,
+          "tokens_used": 1530,
+          "row_count": 3,
+          "gold_row_count": 3,
+          "error_code": null,
+          "error_message": null
+        }
+      }
+    },
+    {
+      "question_id": 292,
+      "db_id": "employee_hire_evaluation",
+      "question": "What is all the information about hiring?",
+      "gold_sql": "SELECT * FROM hiring",
+      "runs": {
+        "A0": {
+          "generated_sql": "SELECT * FROM hiring LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-20b",
+          "is_correct": true,
+          "latency_ms": 541.62,
+          "tokens_used": 471,
+          "row_count": 7,
+          "gold_row_count": 7,
+          "error_code": null,
+          "error_message": null
+        },
+        "A1": {
+          "generated_sql": "SELECT Shop_ID, Employee_ID, Start_from, Is_full_time FROM hiring LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-120b",
+          "is_correct": true,
+          "latency_ms": 3423.46,
+          "tokens_used": 1235,
+          "row_count": 7,
+          "gold_row_count": 7,
+          "error_code": null,
+          "error_message": null
+        },
+        "A2": {
+          "generated_sql": "SELECT Shop_ID, Employee_ID, Start_from, Is_full_time FROM hiring LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-20b",
+          "is_correct": true,
+          "latency_ms": 1434.54,
+          "tokens_used": 1202,
+          "row_count": 7,
+          "gold_row_count": 7,
+          "error_code": null,
+          "error_message": null
+        }
+      }
+    },
+    {
+      "question_id": 318,
+      "db_id": "cre_Doc_Template_Mgt",
+      "question": "Count the number of templates.",
+      "gold_sql": "SELECT count(*) FROM Templates",
+      "runs": {
+        "A0": {
+          "generated_sql": "SELECT COUNT(*) FROM Templates LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-20b",
+          "is_correct": true,
+          "latency_ms": 571.78,
+          "tokens_used": 519,
+          "row_count": 1,
+          "gold_row_count": 1,
+          "error_code": null,
+          "error_message": null
+        },
+        "A1": {
+          "generated_sql": "SELECT COUNT(*) FROM Templates LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-120b",
+          "is_correct": true,
+          "latency_ms": 3205.53,
+          "tokens_used": 1386,
+          "row_count": 1,
+          "gold_row_count": 1,
+          "error_code": null,
+          "error_message": null
+        },
+        "A2": {
+          "generated_sql": "SELECT COUNT(*) FROM Templates LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-20b",
+          "is_correct": true,
+          "latency_ms": 1258.4,
+          "tokens_used": 1342,
+          "row_count": 1,
+          "gold_row_count": 1,
+          "error_code": null,
+          "error_message": null
+        }
+      }
+    },
+    {
+      "question_id": 326,
+      "db_id": "cre_Doc_Template_Mgt",
+      "question": "Count the number of templates of the type CV.",
+      "gold_sql": "SELECT count(*) FROM Templates WHERE template_type_code  =  \"CV\"",
+      "runs": {
+        "A0": {
+          "generated_sql": "SELECT COUNT(*) AS template_count\nFROM Templates\nWHERE Template_Type_Code = 'CV' LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-20b",
+          "is_correct": true,
+          "latency_ms": 886.18,
+          "tokens_used": 548,
+          "row_count": 1,
+          "gold_row_count": 1,
+          "error_code": null,
+          "error_message": null
+        },
+        "A1": {
+          "generated_sql": "SELECT COUNT(*) AS count\nFROM Templates\nJOIN Ref_Template_Types\n  ON Templates.Template_Type_Code = Ref_Template_Types.Template_Type_Code\nWHERE Ref_Template_Types.Template_Type_Description = 'CV' LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-120b",
+          "is_correct": true,
+          "latency_ms": 1876.95,
+          "tokens_used": 1533,
+          "row_count": 1,
+          "gold_row_count": 1,
+          "error_code": null,
+          "error_message": null
+        },
+        "A2": {
+          "generated_sql": "SELECT COUNT(*) FROM Templates\nJOIN Ref_Template_Types ON Templates.Template_Type_Code = Ref_Template_Types.Template_Type_Code\nWHERE Ref_Template_Types.Template_Type_Description = 'CV' LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-20b",
+          "is_correct": true,
+          "latency_ms": 1685.05,
+          "tokens_used": 1517,
+          "row_count": 1,
+          "gold_row_count": 1,
+          "error_code": null,
+          "error_message": null
+        }
+      }
+    },
+    {
+      "question_id": 333,
+      "db_id": "cre_Doc_Template_Mgt",
+      "question": "Show all template type codes with less than three templates.",
+      "gold_sql": "SELECT template_type_code FROM Templates GROUP BY template_type_code HAVING count(*)  <  3",
+      "runs": {
+        "A0": {
+          "generated_sql": "SELECT rt.Template_Type_Code\nFROM Ref_Template_Types rt\nLEFT JOIN Templates t ON rt.Template_Type_Code = t.Template_Type_Code\nGROUP BY rt.Template_Type_Code\nHAVING COUNT(t.Template_ID) < 3 LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-20b",
+          "is_correct": true,
+          "latency_ms": 1531.3,
+          "tokens_used": 569,
+          "row_count": 1,
+          "gold_row_count": 1,
+          "error_code": null,
+          "error_message": null
+        },
+        "A1": {
+          "generated_sql": "SELECT rtt.Template_Type_Code\nFROM Ref_Template_Types AS rtt\nJOIN Templates AS t ON rtt.Template_Type_Code = t.Template_Type_Code\nGROUP BY rtt.Template_Type_Code\nHAVING COUNT(t.Template_ID) < 3 LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-120b",
+          "is_correct": true,
+          "latency_ms": 3012.97,
+          "tokens_used": 1692,
+          "row_count": 1,
+          "gold_row_count": 1,
+          "error_code": null,
+          "error_message": null
+        },
+        "A2": {
+          "generated_sql": "SELECT Ref_Template_Types.Template_Type_Code\nFROM Ref_Template_Types\nJOIN Templates ON Ref_Template_Types.Template_Type_Code = Templates.Template_Type_Code\nGROUP BY Ref_Template_Types.Template_Type_Code\nHAVING COUNT(Templates.Template_ID) < 3 LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-20b",
+          "is_correct": true,
+          "latency_ms": 1980.03,
+          "tokens_used": 1648,
+          "row_count": 1,
+          "gold_row_count": 1,
+          "error_code": null,
+          "error_message": null
+        }
+      }
+    },
+    {
+      "question_id": 334,
+      "db_id": "cre_Doc_Template_Mgt",
+      "question": "What are the codes of template types that have fewer than 3 templates?",
+      "gold_sql": "SELECT template_type_code FROM Templates GROUP BY template_type_code HAVING count(*)  <  3",
+      "runs": {
+        "A0": {
+          "generated_sql": "SELECT Template_Type_Code\nFROM Templates\nGROUP BY Template_Type_Code\nHAVING COUNT(*) < 3 LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-20b",
+          "is_correct": true,
+          "latency_ms": 409.79,
+          "tokens_used": 549,
+          "row_count": 1,
+          "gold_row_count": 1,
+          "error_code": null,
+          "error_message": null
+        },
+        "A1": {
+          "generated_sql": "SELECT rtt.Template_Type_Code\nFROM Ref_Template_Types rtt\nJOIN Templates t ON t.Template_Type_Code = rtt.Template_Type_Code\nGROUP BY rtt.Template_Type_Code\nHAVING COUNT(t.Template_ID) < 3 LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-120b",
+          "is_correct": true,
+          "latency_ms": 2092.63,
+          "tokens_used": 1601,
+          "row_count": 1,
+          "gold_row_count": 1,
+          "error_code": null,
+          "error_message": null
+        },
+        "A2": {
+          "generated_sql": "SELECT Ref_Template_Types.Template_Type_Code\nFROM Ref_Template_Types\nJOIN Templates ON Ref_Template_Types.Template_Type_Code = Templates.Template_Type_Code\nGROUP BY Ref_Template_Types.Template_Type_Code\nHAVING COUNT(Templates.Template_ID) < 3 LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-20b",
+          "is_correct": true,
+          "latency_ms": 5781.5,
+          "tokens_used": 1534,
+          "row_count": 1,
+          "gold_row_count": 1,
+          "error_code": null,
+          "error_message": null
+        }
+      }
+    },
+    {
+      "question_id": 350,
+      "db_id": "cre_Doc_Template_Mgt",
+      "question": "Return the template type description of the template type with the code AD.",
+      "gold_sql": "SELECT template_type_description FROM Ref_template_types WHERE template_type_code  =  \"AD\"",
+      "runs": {
+        "A0": {
+          "generated_sql": "SELECT Ref_Template_Types.Template_Type_Description\nFROM Ref_Template_Types\nWHERE Ref_Template_Types.Template_Type_Code = 'AD' LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-20b",
+          "is_correct": true,
+          "latency_ms": 670.51,
+          "tokens_used": 552,
+          "row_count": 1,
+          "gold_row_count": 1,
+          "error_code": null,
+          "error_message": null
+        },
+        "A1": {
+          "generated_sql": "SELECT Template_Type_Description\nFROM Ref_Template_Types\nWHERE Template_Type_Code = 'AD' LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-120b",
+          "is_correct": true,
+          "latency_ms": 1472.89,
+          "tokens_used": 1446,
+          "row_count": 1,
+          "gold_row_count": 1,
+          "error_code": null,
+          "error_message": null
+        },
+        "A2": {
+          "generated_sql": "SELECT Ref_Template_Types.Template_Type_Description\nFROM Ref_Template_Types\nWHERE Ref_Template_Types.Template_Type_Code = 'AD' LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-20b",
+          "is_correct": true,
+          "latency_ms": 1915.55,
+          "tokens_used": 1420,
+          "row_count": 1,
+          "gold_row_count": 1,
+          "error_code": null,
+          "error_message": null
+        }
+      }
+    },
+    {
+      "question_id": 393,
+      "db_id": "course_teach",
+      "question": "Show different hometown of teachers and the number of teachers from each hometown.",
+      "gold_sql": "SELECT Hometown ,  COUNT(*) FROM teacher GROUP BY Hometown",
+      "runs": {
+        "A0": {
+          "generated_sql": "SELECT Hometown, COUNT(*) AS count\nFROM teacher\nGROUP BY Hometown LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-20b",
+          "is_correct": true,
+          "latency_ms": 873.89,
+          "tokens_used": 465,
+          "row_count": 7,
+          "gold_row_count": 7,
+          "error_code": null,
+          "error_message": null
+        },
+        "A1": {
+          "generated_sql": "SELECT teacher.Hometown, COUNT(*) AS count FROM teacher GROUP BY teacher.Hometown LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-120b",
+          "is_correct": true,
+          "latency_ms": 1787.81,
+          "tokens_used": 1357,
+          "row_count": 7,
+          "gold_row_count": 7,
+          "error_code": null,
+          "error_message": null
+        },
+        "A2": {
+          "generated_sql": "SELECT Hometown, COUNT(*) AS teacher_count\nFROM teacher\nGROUP BY Hometown\nORDER BY Hometown ASC LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-20b",
+          "is_correct": true,
+          "latency_ms": 4550.55,
+          "tokens_used": 1378,
+          "row_count": 7,
+          "gold_row_count": 7,
+          "error_code": null,
+          "error_message": null
+        }
+      }
+    },
+    {
+      "question_id": 407,
+      "db_id": "course_teach",
+      "question": "Show names of teachers that teach at least two courses.",
+      "gold_sql": "SELECT T2.Name FROM course_arrange AS T1 JOIN teacher AS T2 ON T1.Teacher_ID  =  T2.Teacher_ID GROUP BY T2.Name HAVING COUNT(*)  >=  2",
+      "runs": {
+        "A0": {
+          "generated_sql": "SELECT t.Name\nFROM teacher t\nJOIN course_arrange ca ON t.Teacher_ID = ca.Teacher_ID\nGROUP BY t.Teacher_ID, t.Name\nHAVING COUNT(DISTINCT ca.Course_ID) >= 2 LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-20b",
+          "is_correct": true,
+          "latency_ms": 711.9,
+          "tokens_used": 481,
+          "row_count": 1,
+          "gold_row_count": 1,
+          "error_code": null,
+          "error_message": null
+        },
+        "A1": {
+          "generated_sql": "SELECT teacher.Name\nFROM teacher\nJOIN course_arrange ON teacher.Teacher_ID = course_arrange.Teacher_ID\nGROUP BY teacher.Teacher_ID, teacher.Name\nHAVING COUNT(DISTINCT course_arrange.Course_ID) >= 2 LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-120b",
+          "is_correct": true,
+          "latency_ms": 2386.25,
+          "tokens_used": 1628,
+          "row_count": 1,
+          "gold_row_count": 1,
+          "error_code": null,
+          "error_message": null
+        },
+        "A2": {
+          "generated_sql": "SELECT teacher.Name\nFROM teacher\nJOIN course_arrange ON teacher.Teacher_ID = course_arrange.Teacher_ID\nGROUP BY teacher.Teacher_ID, teacher.Name\nHAVING COUNT(DISTINCT course_arrange.Course_ID) >= 2 LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-120b",
+          "is_correct": true,
+          "latency_ms": 1986.61,
+          "tokens_used": 1603,
+          "row_count": 1,
+          "gold_row_count": 1,
+          "error_code": null,
+          "error_message": null
+        }
+      }
+    },
+    {
+      "question_id": 429,
+      "db_id": "wta_1",
+      "question": "Find the total number of players.",
+      "gold_sql": "SELECT count(*) FROM players",
+      "runs": {
+        "A0": {
+          "generated_sql": "SELECT COUNT(*) FROM players LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-20b",
+          "is_correct": true,
+          "latency_ms": 720.83,
+          "tokens_used": 574,
+          "row_count": 1,
+          "gold_row_count": 1,
+          "error_code": null,
+          "error_message": null
+        },
+        "A1": {
+          "generated_sql": "SELECT COUNT(player_id) AS total_players FROM players LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-120b",
+          "is_correct": true,
+          "latency_ms": 1987.65,
+          "tokens_used": 1309,
+          "row_count": 1,
+          "gold_row_count": 1,
+          "error_code": null,
+          "error_message": null
+        },
+        "A2": {
+          "generated_sql": "SELECT COUNT(*) FROM players LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-20b",
+          "is_correct": true,
+          "latency_ms": 3610.34,
+          "tokens_used": 1252,
+          "row_count": 1,
+          "gold_row_count": 1,
+          "error_code": null,
+          "error_message": null
+        }
+      }
+    },
+    {
+      "question_id": 432,
+      "db_id": "wta_1",
+      "question": "Count the number of matches.",
+      "gold_sql": "SELECT count(*) FROM matches",
+      "runs": {
+        "A0": {
+          "generated_sql": "SELECT COUNT(*) FROM matches LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-20b",
+          "is_correct": true,
+          "latency_ms": 867.58,
+          "tokens_used": 573,
+          "row_count": 1,
+          "gold_row_count": 1,
+          "error_code": null,
+          "error_message": null
+        },
+        "A1": {
+          "generated_sql": "SELECT COUNT(*) FROM matches LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-120b",
+          "is_correct": true,
+          "latency_ms": 2188.71,
+          "tokens_used": 1356,
+          "row_count": 1,
+          "gold_row_count": 1,
+          "error_code": null,
+          "error_message": null
+        },
+        "A2": {
+          "generated_sql": "SELECT COUNT(*) FROM matches LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-20b",
+          "is_correct": true,
+          "latency_ms": 7412.41,
+          "tokens_used": 1329,
+          "row_count": 1,
+          "gold_row_count": 1,
+          "error_code": null,
+          "error_message": null
+        }
+      }
+    },
+    {
+      "question_id": 435,
+      "db_id": "wta_1",
+      "question": "Find the average age of losers and winners of all matches.",
+      "gold_sql": "SELECT avg(loser_age) ,  avg(winner_age) FROM matches",
+      "runs": {
+        "A0": {
+          "generated_sql": "SELECT AVG(loser_age) AS avg_loser_age, AVG(winner_age) AS avg_winner_age FROM matches LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-20b",
+          "is_correct": true,
+          "latency_ms": 1447.24,
+          "tokens_used": 617,
+          "row_count": 1,
+          "gold_row_count": 1,
+          "error_code": null,
+          "error_message": null
+        },
+        "A1": {
+          "generated_sql": "SELECT AVG(loser_age) AS avg_loser_age, AVG(winner_age) AS avg_winner_age\nFROM matches LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-120b",
+          "is_correct": true,
+          "latency_ms": 3625.85,
+          "tokens_used": 1498,
+          "row_count": 1,
+          "gold_row_count": 1,
+          "error_code": null,
+          "error_message": null
+        },
+        "A2": {
+          "generated_sql": "SELECT AVG(loser_age) AS avg_loser_age, AVG(winner_age) AS avg_winner_age\nFROM matches LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-20b",
+          "is_correct": true,
+          "latency_ms": 9573.73,
+          "tokens_used": 1521,
+          "row_count": 1,
+          "gold_row_count": 1,
+          "error_code": null,
+          "error_message": null
+        }
+      }
+    },
+    {
+      "question_id": 440,
+      "db_id": "wta_1",
+      "question": "What is the best rank of losers across all matches?",
+      "gold_sql": "SELECT min(loser_rank) FROM matches",
+      "runs": {
+        "A0": {
+          "generated_sql": "SELECT MIN(loser_rank) AS best_loser_rank FROM matches LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-20b",
+          "is_correct": true,
+          "latency_ms": 777.75,
+          "tokens_used": 599,
+          "row_count": 1,
+          "gold_row_count": 1,
+          "error_code": null,
+          "error_message": null
+        },
+        "A1": {
+          "generated_sql": "SELECT MIN(loser_rank) AS best_loser_rank FROM matches LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-120b",
+          "is_correct": true,
+          "latency_ms": 2362.75,
+          "tokens_used": 1461,
+          "row_count": 1,
+          "gold_row_count": 1,
+          "error_code": null,
+          "error_message": null
+        },
+        "A2": {
+          "generated_sql": "SELECT MIN(loser_rank) AS best_loser_rank FROM matches LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-20b",
+          "is_correct": true,
+          "latency_ms": 4850.48,
+          "tokens_used": 1456,
+          "row_count": 1,
+          "gold_row_count": 1,
+          "error_code": null,
+          "error_message": null
+        }
+      }
+    },
+    {
+      "question_id": 447,
+      "db_id": "wta_1",
+      "question": "List the names of all winners who played in both 2013 and 2016.",
+      "gold_sql": "SELECT winner_name FROM matches WHERE YEAR  =  2013 INTERSECT SELECT winner_name FROM matches WHERE YEAR  =  2016",
+      "runs": {
+        "A0": {
+          "generated_sql": "SELECT winner_name\nFROM matches\nWHERE year IN (2013, 2016)\nGROUP BY winner_name\nHAVING COUNT(DISTINCT year) = 2 LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-20b",
+          "is_correct": true,
+          "latency_ms": 714.98,
+          "tokens_used": 641,
+          "row_count": 5,
+          "gold_row_count": 5,
+          "error_code": null,
+          "error_message": null
+        },
+        "A1": {
+          "generated_sql": "SELECT winner_name\nFROM matches\nWHERE year IN (2013, 2016)\nGROUP BY winner_id, winner_name\nHAVING COUNT(DISTINCT year) = 2 LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-120b",
+          "is_correct": true,
+          "latency_ms": 2406.02,
+          "tokens_used": 1699,
+          "row_count": 5,
+          "gold_row_count": 5,
+          "error_code": null,
+          "error_message": null
+        },
+        "A2": {
+          "generated_sql": "SELECT winner_name\nFROM matches\nWHERE year IN (2013, 2016)\nGROUP BY winner_id, winner_name\nHAVING COUNT(DISTINCT year) = 2 LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-120b",
+          "is_correct": true,
+          "latency_ms": 2536.68,
+          "tokens_used": 1752,
+          "row_count": 5,
+          "gold_row_count": 5,
+          "error_code": null,
+          "error_message": null
+        }
+      }
+    },
+    {
+      "question_id": 449,
+      "db_id": "wta_1",
+      "question": "List the number of all matches who played in years of 2013 or 2016.",
+      "gold_sql": "SELECT count(*) FROM matches WHERE YEAR  =  2013 OR YEAR  =  2016",
+      "runs": {
+        "A0": {
+          "generated_sql": "SELECT COUNT(*) AS total_matches\nFROM matches\nWHERE year IN (2013, 2016) LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-20b",
+          "is_correct": true,
+          "latency_ms": 552.61,
+          "tokens_used": 620,
+          "row_count": 1,
+          "gold_row_count": 1,
+          "error_code": null,
+          "error_message": null
+        },
+        "A1": {
+          "generated_sql": "SELECT COUNT(*) AS match_count\nFROM matches\nWHERE year = 2013 OR year = 2016 LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-120b",
+          "is_correct": true,
+          "latency_ms": 2192.61,
+          "tokens_used": 1480,
+          "row_count": 1,
+          "gold_row_count": 1,
+          "error_code": null,
+          "error_message": null
+        },
+        "A2": {
+          "generated_sql": "SELECT COUNT(*) FROM matches WHERE year = 2013 OR year = 2016 LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-20b",
+          "is_correct": true,
+          "latency_ms": 2482.74,
+          "tokens_used": 1497,
+          "row_count": 1,
+          "gold_row_count": 1,
+          "error_code": null,
+          "error_message": null
+        }
+      }
+    },
+    {
+      "question_id": 451,
+      "db_id": "wta_1",
+      "question": "What are the country code and first name of the players who won in both tourney WTA Championships and Australian Open?",
+      "gold_sql": "SELECT T1.country_code ,  T1.first_name FROM players AS T1 JOIN matches AS T2 ON T1.player_id  =  T2.winner_id WHERE T2.tourney_name  =  'WTA Championships' INTERSECT SELECT T1.country_code ,  T1.first_name FROM players AS T1 JOIN matches AS T2 ON T1.player_id  =  T2.winner_id WHERE T2.tourney_name  =  'Australian Open'",
+      "runs": {
+        "A0": {
+          "generated_sql": "SELECT p.country_code, p.first_name\nFROM matches m\nJOIN players p ON m.winner_id = p.player_id\nWHERE m.tourney_name IN ('WTA Championships', 'Australian Open')\nGROUP BY m.winner_id, p.country_code, p.first_name\nHAVING COUNT(DISTINCT m.tourney_name) = 2 LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-20b",
+          "is_correct": true,
+          "latency_ms": 877.28,
+          "tokens_used": 704,
+          "row_count": 2,
+          "gold_row_count": 2,
+          "error_code": null,
+          "error_message": null
+        },
+        "A1": {
+          "generated_sql": "SELECT p.country_code, p.first_name\nFROM matches m\nJOIN players p ON p.player_id = m.winner_id\nWHERE m.tourney_name IN ('WTA Championships', 'Australian Open')\nGROUP BY p.player_id, p.country_code, p.first_name\nHAVING COUNT(DISTINCT m.tourney_name) = 2 LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-120b",
+          "is_correct": true,
+          "latency_ms": 2804.65,
+          "tokens_used": 1927,
+          "row_count": 2,
+          "gold_row_count": 2,
+          "error_code": null,
+          "error_message": null
+        },
+        "A2": {
+          "generated_sql": "SELECT p.country_code, p.first_name\nFROM matches m\nJOIN players p ON p.player_id = m.winner_id\nWHERE m.tourney_name IN ('WTA Championships', 'Australian Open')\nGROUP BY p.player_id, p.country_code, p.first_name\nHAVING COUNT(DISTINCT m.tourney_name) = 2 LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-120b",
+          "is_correct": true,
+          "latency_ms": 2330.42,
+          "tokens_used": 1972,
+          "row_count": 2,
+          "gold_row_count": 2,
+          "error_code": null,
+          "error_message": null
+        }
+      }
+    },
+    {
+      "question_id": 457,
+      "db_id": "wta_1",
+      "question": "List the first and last name of all players who are left / L hand in the order of birth date.",
+      "gold_sql": "SELECT first_name ,  last_name FROM players WHERE hand  =  'L' ORDER BY birth_date",
+      "runs": {
+        "A0": {
+          "generated_sql": "SELECT first_name, last_name\nFROM players\nWHERE hand IN ('left', 'L')\nORDER BY birth_date LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-20b",
+          "is_correct": false,
+          "latency_ms": 731.19,
+          "tokens_used": 619,
+          "row_count": 200,
+          "gold_row_count": 487,
+          "error_code": null,
+          "error_message": null
+        },
+        "A1": {
+          "generated_sql": "SELECT first_name, last_name\nFROM players\nWHERE hand = 'L'\nORDER BY birth_date ASC LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-120b",
+          "is_correct": false,
+          "latency_ms": 1791.58,
+          "tokens_used": 1640,
+          "row_count": 200,
+          "gold_row_count": 487,
+          "error_code": null,
+          "error_message": null
+        },
+        "A2": {
+          "generated_sql": "SELECT first_name, last_name\nFROM players\nWHERE hand = 'L'\nORDER BY birth_date ASC LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-20b",
+          "is_correct": false,
+          "latency_ms": 4919.03,
+          "tokens_used": 1609,
+          "row_count": 200,
+          "gold_row_count": 487,
+          "error_code": null,
+          "error_message": null
+        }
+      }
+    },
+    {
+      "question_id": 466,
+      "db_id": "wta_1",
+      "question": "What is the name of the winner with the most rank points who participated in the Australian Open tournament?",
+      "gold_sql": "SELECT winner_name FROM matches WHERE tourney_name  =  'Australian Open' ORDER BY winner_rank_points DESC LIMIT 1",
+      "runs": {
+        "A0": {
+          "generated_sql": "SELECT winner_name\nFROM matches\nWHERE tourney_name = 'Australian Open'\nORDER BY winner_rank_points DESC\nLIMIT 1",
+          "status": "success",
+          "model_used": "openai/gpt-oss-20b",
+          "is_correct": true,
+          "latency_ms": 848.67,
+          "tokens_used": 637,
+          "row_count": 1,
+          "gold_row_count": 1,
+          "error_code": null,
+          "error_message": null
+        },
+        "A1": {
+          "generated_sql": "SELECT winner_name\nFROM matches\nWHERE tourney_name = 'Australian Open'\nORDER BY winner_rank_points DESC\nLIMIT 1",
+          "status": "success",
+          "model_used": "openai/gpt-oss-120b",
+          "is_correct": true,
+          "latency_ms": 8221.61,
+          "tokens_used": 1759,
+          "row_count": 1,
+          "gold_row_count": 1,
+          "error_code": null,
+          "error_message": null
+        },
+        "A2": {
+          "generated_sql": "SELECT winner_name\nFROM matches\nWHERE tourney_name = 'Australian Open'\nORDER BY winner_rank_points DESC\nLIMIT 1",
+          "status": "success",
+          "model_used": "openai/gpt-oss-20b",
+          "is_correct": true,
+          "latency_ms": 21462.79,
+          "tokens_used": 3345,
+          "row_count": 1,
+          "gold_row_count": 1,
+          "error_code": null,
+          "error_message": null
+        }
+      }
+    },
+    {
+      "question_id": 469,
+      "db_id": "wta_1",
+      "question": "Find the average ranking for each player and their first name.",
+      "gold_sql": "SELECT avg(ranking) ,  T1.first_name FROM players AS T1 JOIN rankings AS T2 ON T1.player_id  =  T2.player_id GROUP BY T1.first_name",
+      "runs": {
+        "A0": {
+          "generated_sql": "SELECT p.first_name, AVG(r.ranking) AS avg_ranking\nFROM players p\nJOIN rankings r ON p.player_id = r.player_id\nGROUP BY p.player_id, p.first_name LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-20b",
+          "is_correct": false,
+          "latency_ms": 2030.34,
+          "tokens_used": 672,
+          "row_count": 200,
+          "gold_row_count": 500,
+          "error_code": null,
+          "error_message": null
+        },
+        "A1": {
+          "generated_sql": "SELECT p.first_name, AVG(r.ranking) AS avg_ranking\nFROM players AS p\nJOIN rankings AS r ON p.player_id = r.player_id\nGROUP BY p.player_id, p.first_name LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-120b",
+          "is_correct": false,
+          "latency_ms": 5958.94,
+          "tokens_used": 1731,
+          "row_count": 200,
+          "gold_row_count": 500,
+          "error_code": null,
+          "error_message": null
+        },
+        "A2": {
+          "generated_sql": "SELECT\n    players.player_id,\n    players.first_name,\n    AVG(rankings.ranking) AS average_ranking\nFROM\n    players\nJOIN\n    rankings ON players.player_id = rankings.player_id\nGROUP BY\n    players.player_id,\n    players.first_name LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-120b",
+          "is_correct": false,
+          "latency_ms": 5716.69,
+          "tokens_used": 1728,
+          "row_count": 200,
+          "gold_row_count": 500,
+          "error_code": null,
+          "error_message": null
+        }
+      }
+    },
+    {
+      "question_id": 476,
+      "db_id": "wta_1",
+      "question": "What is the code of the country with the most players?",
+      "gold_sql": "SELECT country_code FROM players GROUP BY country_code ORDER BY count(*) DESC LIMIT 1",
+      "runs": {
+        "A0": {
+          "generated_sql": "SELECT country_code\nFROM players\nGROUP BY country_code\nORDER BY COUNT(*) DESC\nLIMIT 1",
+          "status": "success",
+          "model_used": "openai/gpt-oss-20b",
+          "is_correct": true,
+          "latency_ms": 952.12,
+          "tokens_used": 606,
+          "row_count": 1,
+          "gold_row_count": 1,
+          "error_code": null,
+          "error_message": null
+        },
+        "A1": {
+          "generated_sql": "SELECT country_code\nFROM players\nGROUP BY country_code\nORDER BY COUNT(player_id) DESC\nLIMIT 1",
+          "status": "success",
+          "model_used": "openai/gpt-oss-120b",
+          "is_correct": true,
+          "latency_ms": 3414.36,
+          "tokens_used": 1436,
+          "row_count": 1,
+          "gold_row_count": 1,
+          "error_code": null,
+          "error_message": null
+        },
+        "A2": {
+          "generated_sql": "SELECT country_code\nFROM players\nGROUP BY country_code\nORDER BY COUNT(*) DESC\nLIMIT 1",
+          "status": "success",
+          "model_used": "openai/gpt-oss-20b",
+          "is_correct": true,
+          "latency_ms": 1275.97,
+          "tokens_used": 1372,
+          "row_count": 1,
+          "gold_row_count": 1,
+          "error_code": null,
+          "error_message": null
+        }
+      }
+    },
+    {
+      "question_id": 501,
+      "db_id": "battle_death",
+      "question": "What are the distinct battle names which are between bulgarian commander 'Kaloyan' and latin commander 'Baldwin I'?",
+      "gold_sql": "SELECT name FROM battle WHERE bulgarian_commander  =  'Kaloyan' AND latin_commander  =  'Baldwin I'",
+      "runs": {
+        "A0": {
+          "generated_sql": "SELECT DISTINCT name\nFROM battle\nWHERE bulgarian_commander = 'Kaloyan'\n  AND latin_commander = 'Baldwin I' LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-20b",
+          "is_correct": true,
+          "latency_ms": 1163.5,
+          "tokens_used": 552,
+          "row_count": 1,
+          "gold_row_count": 1,
+          "error_code": null,
+          "error_message": null
+        },
+        "A1": {
+          "generated_sql": "SELECT DISTINCT name\nFROM battle\nWHERE bulgarian_commander = 'Kaloyan'\n  AND latin_commander = 'Baldwin I' LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-120b",
+          "is_correct": true,
+          "latency_ms": 11650.97,
+          "tokens_used": 1594,
+          "row_count": 1,
+          "gold_row_count": 1,
+          "error_code": null,
+          "error_message": null
+        },
+        "A2": {
+          "generated_sql": "SELECT DISTINCT name\nFROM battle\nWHERE bulgarian_commander = 'Kaloyan'\n  AND latin_commander = 'Baldwin I' LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-20b",
+          "is_correct": true,
+          "latency_ms": 4781.16,
+          "tokens_used": 1448,
+          "row_count": 1,
+          "gold_row_count": 1,
+          "error_code": null,
+          "error_message": null
+        }
+      }
+    },
+    {
+      "question_id": 541,
+      "db_id": "student_transcripts_tracking",
+      "question": "Which student has enrolled for the most times in any program? List the id, first name, middle name, last name, the number of enrollments and student id.",
+      "gold_sql": "SELECT T1.student_id ,  T1.first_name ,  T1.middle_name ,  T1.last_name ,  count(*) ,  T1.student_id FROM Students AS T1 JOIN Student_Enrolment AS T2 ON T1.student_id  =  T2.student_id GROUP BY T1.student_id ORDER BY count(*) DESC LIMIT 1",
+      "runs": {
+        "A0": {
+          "generated_sql": "SELECT\n    s.student_id,\n    s.first_name,\n    s.middle_name,\n    s.last_name,\n    COUNT(se.student_enrolment_id) AS enrollment_count\nFROM\n    Students s\nJOIN\n    Student_Enrolment se ON s.student_id = se.student_id\nGROUP BY\n    s.student_id,\n    s.first_name,\n    s.middle_name,\n    s.last_name\nORDER BY\n    enrollment_count DESC\nLIMIT 1",
+          "status": "success",
+          "model_used": "openai/gpt-oss-20b",
+          "is_correct": false,
+          "latency_ms": 2294.35,
+          "tokens_used": 1153,
+          "row_count": 1,
+          "gold_row_count": 1,
+          "error_code": null,
+          "error_message": null
+        },
+        "A1": {
+          "generated_sql": "SELECT \n    s.student_id AS id,\n    s.first_name,\n    s.middle_name,\n    s.last_name,\n    COUNT(e.student_enrolment_id) AS enrollment_count,\n    s.student_id AS student_id\nFROM Students s\nJOIN Student_Enrolment e ON s.student_id = e.student_id\nGROUP BY s.student_id, s.first_name, s.middle_name, s.last_name\nORDER BY enrollment_count DESC\nLIMIT 1",
+          "status": "success",
+          "model_used": "openai/gpt-oss-120b",
+          "is_correct": false,
+          "latency_ms": 11351.28,
+          "tokens_used": 2370,
+          "row_count": 1,
+          "gold_row_count": 1,
+          "error_code": null,
+          "error_message": null
+        },
+        "A2": {
+          "generated_sql": "SELECT \n    s.student_id,\n    s.first_name,\n    s.middle_name,\n    s.last_name,\n    COUNT(e.student_enrolment_id) AS enrollment_count,\n    s.student_id AS student_id\nFROM Students s\nJOIN Student_Enrolment e ON s.student_id = e.student_id\nGROUP BY s.student_id, s.first_name, s.middle_name, s.last_name\nORDER BY enrollment_count DESC\nLIMIT 1",
+          "status": "success",
+          "model_used": "openai/gpt-oss-120b",
+          "is_correct": false,
+          "latency_ms": 2597.99,
+          "tokens_used": 2333,
+          "row_count": 1,
+          "gold_row_count": 1,
+          "error_code": null,
+          "error_message": null
+        }
+      }
+    },
+    {
+      "question_id": 546,
+      "db_id": "student_transcripts_tracking",
+      "question": "What are the names of all courses that have some students enrolled?",
+      "gold_sql": "SELECT DISTINCT T1.course_name FROM Courses AS T1 JOIN Student_Enrolment_Courses AS T2 ON T1.course_id  =  T2.course_id",
+      "runs": {
+        "A0": {
+          "generated_sql": "SELECT DISTINCT c.course_name\nFROM Courses c\nJOIN Student_Enrolment_Courses sec ON c.course_id = sec.course_id LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-20b",
+          "is_correct": true,
+          "latency_ms": 1187.83,
+          "tokens_used": 975,
+          "row_count": 10,
+          "gold_row_count": 10,
+          "error_code": null,
+          "error_message": null
+        },
+        "A1": {
+          "generated_sql": "SELECT DISTINCT Courses.course_name\nFROM Courses\nJOIN Student_Enrolment_Courses ON Student_Enrolment_Courses.course_id = Courses.course_id LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-120b",
+          "is_correct": true,
+          "latency_ms": 14474.4,
+          "tokens_used": 2146,
+          "row_count": 10,
+          "gold_row_count": 10,
+          "error_code": null,
+          "error_message": null
+        },
+        "A2": {
+          "generated_sql": "SELECT DISTINCT c.course_name\nFROM Courses c\nJOIN Student_Enrolment_Courses sec ON sec.course_id = c.course_id\nJOIN Student_Enrolment se ON sec.student_enrolment_id = se.student_enrolment_id LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-120b",
+          "is_correct": true,
+          "latency_ms": 2693.23,
+          "tokens_used": 2284,
+          "row_count": 10,
+          "gold_row_count": 10,
+          "error_code": null,
+          "error_message": null
+        }
+      }
+    },
+    {
+      "question_id": 548,
+      "db_id": "student_transcripts_tracking",
+      "question": "What is the name of the course with the most students enrolled?",
+      "gold_sql": "SELECT  T1.course_name FROM Courses AS T1 JOIN Student_Enrolment_Courses AS T2 ON T1.course_id  =  T2.course_id GROUP BY T1.course_name ORDER BY count(*) DESC LIMIT 1",
+      "runs": {
+        "A0": {
+          "generated_sql": "SELECT c.course_name\nFROM Courses c\nJOIN Student_Enrolment_Courses sec ON c.course_id = sec.course_id\nGROUP BY c.course_id, c.course_name\nORDER BY COUNT(sec.student_course_id) DESC\nLIMIT 1",
+          "status": "success",
+          "model_used": "openai/gpt-oss-20b",
+          "is_correct": false,
+          "latency_ms": 387.01,
+          "tokens_used": 997,
+          "row_count": 1,
+          "gold_row_count": 1,
+          "error_code": null,
+          "error_message": null
+        },
+        "A1": {
+          "generated_sql": "SELECT Courses.course_name\nFROM Courses\nJOIN Student_Enrolment_Courses ON Student_Enrolment_Courses.course_id = Courses.course_id\nGROUP BY Courses.course_id, Courses.course_name\nORDER BY COUNT(Student_Enrolment_Courses.student_course_id) DESC\nLIMIT 1",
+          "status": "success",
+          "model_used": "openai/gpt-oss-120b",
+          "is_correct": false,
+          "latency_ms": 10289.88,
+          "tokens_used": 2200,
+          "row_count": 1,
+          "gold_row_count": 1,
+          "error_code": null,
+          "error_message": null
+        },
+        "A2": {
+          "generated_sql": "SELECT c.course_name\nFROM Courses c\nJOIN Student_Enrolment_Courses sec ON sec.course_id = c.course_id\nGROUP BY c.course_id, c.course_name\nORDER BY COUNT(sec.student_course_id) DESC\nLIMIT 1",
+          "status": "success",
+          "model_used": "openai/gpt-oss-120b",
+          "is_correct": false,
+          "latency_ms": 3060.12,
+          "tokens_used": 2196,
+          "row_count": 1,
+          "gold_row_count": 1,
+          "error_code": null,
+          "error_message": null
+        }
+      }
+    },
+    {
+      "question_id": 552,
+      "db_id": "student_transcripts_tracking",
+      "question": "What is the date and id of the transcript with at least 2 courses listed?",
+      "gold_sql": "SELECT T2.transcript_date ,  T1.transcript_id FROM Transcript_Contents AS T1 JOIN Transcripts AS T2 ON T1.transcript_id  =  T2.transcript_id GROUP BY T1.transcript_id HAVING count(*)  >=  2",
+      "runs": {
+        "A0": {
+          "generated_sql": "SELECT t.transcript_date, t.transcript_id\nFROM Transcripts t\nJOIN Transcript_Contents tc ON t.transcript_id = tc.transcript_id\nGROUP BY t.transcript_id, t.transcript_date\nHAVING COUNT(tc.student_course_id) >= 2 LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-20b",
+          "is_correct": true,
+          "latency_ms": 800.32,
+          "tokens_used": 1011,
+          "row_count": 4,
+          "gold_row_count": 4,
+          "error_code": null,
+          "error_message": null
+        },
+        "A1": {
+          "generated_sql": "SELECT t.transcript_date, t.transcript_id\nFROM Transcripts t\nJOIN Transcript_Contents tc ON t.transcript_id = tc.transcript_id\nJOIN Student_Enrolment_Courses sec ON tc.student_course_id = sec.student_course_id\nGROUP BY t.transcript_date, t.transcript_id\nHAVING COUNT(sec.student_course_id) >= 2 LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-120b",
+          "is_correct": true,
+          "latency_ms": 10586.05,
+          "tokens_used": 2248,
+          "row_count": 4,
+          "gold_row_count": 4,
+          "error_code": null,
+          "error_message": null
+        },
+        "A2": {
+          "generated_sql": "SELECT t.transcript_id, t.transcript_date\nFROM Transcripts AS t\nJOIN Transcript_Contents AS tc ON t.transcript_id = tc.transcript_id\nJOIN Student_Enrolment_Courses AS sec ON tc.student_course_id = sec.student_course_id\nGROUP BY t.transcript_id, t.transcript_date\nHAVING COUNT(sec.student_course_id) >= 2 LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-120b",
+          "is_correct": false,
+          "latency_ms": 2405.36,
+          "tokens_used": 2200,
+          "row_count": 4,
+          "gold_row_count": 4,
+          "error_code": null,
+          "error_message": null
+        }
+      }
+    },
+    {
+      "question_id": 563,
+      "db_id": "student_transcripts_tracking",
+      "question": "On average, when were the transcripts printed?",
+      "gold_sql": "SELECT avg(transcript_date) FROM Transcripts",
+      "runs": {
+        "A0": {
+          "generated_sql": "SELECT AVG(transcript_date) AS average_transcript_print_date\nFROM Transcripts LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-20b",
+          "is_correct": true,
+          "latency_ms": 1061.99,
+          "tokens_used": 1008,
+          "row_count": 1,
+          "gold_row_count": 1,
+          "error_code": null,
+          "error_message": null
+        },
+        "A1": {
+          "generated_sql": "SELECT AVG(transcript_date) FROM Transcripts LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-120b",
+          "is_correct": true,
+          "latency_ms": 4968.17,
+          "tokens_used": 1359,
+          "row_count": 1,
+          "gold_row_count": 1,
+          "error_code": null,
+          "error_message": null
+        },
+        "A2": {
+          "generated_sql": "SELECT AVG(Transcripts.transcript_date) AS average_transcript_date\nFROM Transcripts\nJOIN Transcript_Contents\n  ON Transcripts.transcript_id = Transcript_Contents.transcript_id LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-20b",
+          "is_correct": false,
+          "latency_ms": 1556.21,
+          "tokens_used": 1375,
+          "row_count": 1,
+          "gold_row_count": 1,
+          "error_code": null,
+          "error_message": null
+        }
+      }
+    },
+    {
+      "question_id": 569,
+      "db_id": "student_transcripts_tracking",
+      "question": "What is the last transcript release date?",
+      "gold_sql": "SELECT transcript_date FROM Transcripts ORDER BY transcript_date DESC LIMIT 1",
+      "runs": {
+        "A0": {
+          "generated_sql": "SELECT MAX(transcript_date) AS last_transcript_release_date FROM Transcripts LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-20b",
+          "is_correct": true,
+          "latency_ms": 656.2,
+          "tokens_used": 938,
+          "row_count": 1,
+          "gold_row_count": 1,
+          "error_code": null,
+          "error_message": null
+        },
+        "A1": {
+          "generated_sql": "SELECT MAX(transcript_date) AS transcript_date FROM Transcripts LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-120b",
+          "is_correct": true,
+          "latency_ms": 10483.42,
+          "tokens_used": 1642,
+          "row_count": 1,
+          "gold_row_count": 1,
+          "error_code": null,
+          "error_message": null
+        },
+        "A2": {
+          "generated_sql": "SELECT MAX(transcript_date) AS last_transcript_release_date\nFROM Transcripts LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-20b",
+          "is_correct": true,
+          "latency_ms": 1636.25,
+          "tokens_used": 1648,
+          "row_count": 1,
+          "gold_row_count": 1,
+          "error_code": null,
+          "error_message": null
+        }
+      }
+    },
+    {
+      "question_id": 592,
+      "db_id": "tvshow",
+      "question": "What is the name and directors of all the cartoons that are ordered by air date?",
+      "gold_sql": "SELECT title ,  Directed_by FROM Cartoon ORDER BY Original_air_date",
+      "runs": {
+        "A0": {
+          "generated_sql": "SELECT Title, Directed_by\nFROM Cartoon\nORDER BY Original_air_date LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-20b",
+          "is_correct": true,
+          "latency_ms": 754.73,
+          "tokens_used": 520,
+          "row_count": 12,
+          "gold_row_count": 12,
+          "error_code": null,
+          "error_message": null
+        },
+        "A1": {
+          "generated_sql": "SELECT Title, Directed_by\nFROM Cartoon\nORDER BY Original_air_date ASC LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-120b",
+          "is_correct": true,
+          "latency_ms": 5156.58,
+          "tokens_used": 1531,
+          "row_count": 12,
+          "gold_row_count": 12,
+          "error_code": null,
+          "error_message": null
+        },
+        "A2": {
+          "generated_sql": "SELECT Title, Directed_by\nFROM Cartoon\nORDER BY Original_air_date ASC LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-20b",
+          "is_correct": true,
+          "latency_ms": 1314.88,
+          "tokens_used": 1520,
+          "row_count": 12,
+          "gold_row_count": 12,
+          "error_code": null,
+          "error_message": null
+        }
+      }
+    },
+    {
+      "question_id": 600,
+      "db_id": "tvshow",
+      "question": "What is the content of the series Sky Radio?",
+      "gold_sql": "SELECT Content FROM TV_Channel WHERE series_name = \"Sky Radio\";",
+      "runs": {
+        "A0": {
+          "generated_sql": "SELECT Content FROM TV_Channel WHERE series_name = 'Sky Radio' LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-20b",
+          "is_correct": true,
+          "latency_ms": 554.05,
+          "tokens_used": 508,
+          "row_count": 1,
+          "gold_row_count": 1,
+          "error_code": null,
+          "error_message": null
+        },
+        "A1": {
+          "generated_sql": "SELECT Content FROM TV_Channel WHERE series_name = 'Sky Radio' LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-120b",
+          "is_correct": true,
+          "latency_ms": 4545.43,
+          "tokens_used": 1402,
+          "row_count": 1,
+          "gold_row_count": 1,
+          "error_code": null,
+          "error_message": null
+        },
+        "A2": {
+          "generated_sql": "SELECT TV_Channel.Content\nFROM TV_Channel\nWHERE TV_Channel.series_name = 'Sky Radio' LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-20b",
+          "is_correct": true,
+          "latency_ms": 9052.52,
+          "tokens_used": 1370,
+          "row_count": 1,
+          "gold_row_count": 1,
+          "error_code": null,
+          "error_message": null
+        }
+      }
+    },
+    {
+      "question_id": 644,
+      "db_id": "tvshow",
+      "question": "What are the ids of the TV channels that do not have any cartoons directed by Ben Jones?",
+      "gold_sql": "SELECT id FROM TV_Channel EXCEPT SELECT channel FROM cartoon WHERE directed_by  =  'Ben Jones'",
+      "runs": {
+        "A0": {
+          "generated_sql": "SELECT c.id\nFROM TV_Channel c\nLEFT JOIN Cartoon ca ON ca.Channel = c.id AND ca.Directed_by = 'Ben Jones'\nWHERE ca.id IS NULL LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-20b",
+          "is_correct": true,
+          "latency_ms": 659.39,
+          "tokens_used": 536,
+          "row_count": 11,
+          "gold_row_count": 11,
+          "error_code": null,
+          "error_message": null
+        },
+        "A1": {
+          "generated_sql": "SELECT TV_Channel.id\nFROM TV_Channel\nWHERE NOT EXISTS (\n    SELECT 1\n    FROM Cartoon\n    WHERE Cartoon.Channel = TV_Channel.id\n      AND Cartoon.Directed_by = 'Ben Jones'\n) LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-120b",
+          "is_correct": true,
+          "latency_ms": 8031.12,
+          "tokens_used": 1728,
+          "row_count": 11,
+          "gold_row_count": 11,
+          "error_code": null,
+          "error_message": null
+        },
+        "A2": {
+          "generated_sql": "SELECT TV_Channel.id\nFROM TV_Channel\nWHERE TV_Channel.id NOT IN (\n    SELECT Cartoon.Channel\n    FROM Cartoon\n    WHERE Cartoon.Directed_by = 'Ben Jones'\n) LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-120b",
+          "is_correct": true,
+          "latency_ms": 2705.28,
+          "tokens_used": 1801,
+          "row_count": 11,
+          "gold_row_count": 11,
+          "error_code": null,
+          "error_message": null
+        }
+      }
+    },
+    {
+      "question_id": 646,
+      "db_id": "tvshow",
+      "question": "What are the package options of all tv channels that are not playing any cartoons directed by Ben Jones?",
+      "gold_sql": "SELECT package_option FROM TV_Channel WHERE id NOT IN (SELECT channel FROM cartoon WHERE directed_by  =  'Ben Jones')",
+      "runs": {
+        "A0": {
+          "generated_sql": "SELECT tc.Package_Option\nFROM TV_Channel tc\nWHERE NOT EXISTS (\n    SELECT 1\n    FROM Cartoon c\n    WHERE c.Channel = tc.id\n      AND c.Directed_by = 'Ben Jones'\n) LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-20b",
+          "is_correct": true,
+          "latency_ms": 667.89,
+          "tokens_used": 616,
+          "row_count": 11,
+          "gold_row_count": 11,
+          "error_code": null,
+          "error_message": null
+        },
+        "A1": {
+          "generated_sql": "SELECT tc.Package_Option\nFROM TV_Channel tc\nWHERE NOT EXISTS (\n    SELECT 1\n    FROM Cartoon c\n    WHERE c.Channel = tc.id\n      AND c.Directed_by = 'Ben Jones'\n) LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-120b",
+          "is_correct": true,
+          "latency_ms": 6699.54,
+          "tokens_used": 1726,
+          "row_count": 11,
+          "gold_row_count": 11,
+          "error_code": null,
+          "error_message": null
+        },
+        "A2": {
+          "generated_sql": "SELECT DISTINCT tc.Package_Option\nFROM TV_Channel AS tc\nWHERE NOT EXISTS (\n    SELECT 1\n    FROM Cartoon AS c\n    WHERE c.Channel = tc.id\n      AND c.Directed_by = 'Ben Jones'\n) LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-120b",
+          "is_correct": false,
+          "latency_ms": 2468.56,
+          "tokens_used": 1815,
+          "row_count": 3,
+          "gold_row_count": 11,
+          "error_code": null,
+          "error_message": null
+        }
+      }
+    },
+    {
+      "question_id": 664,
+      "db_id": "poker_player",
+      "question": "What are the names of poker players, ordered ascending by the number of final tables they have made?",
+      "gold_sql": "SELECT T1.Name FROM people AS T1 JOIN poker_player AS T2 ON T1.People_ID  =  T2.People_ID ORDER BY T2.Final_Table_Made",
+      "runs": {
+        "A0": {
+          "generated_sql": "SELECT p.Name\nFROM people p\nJOIN poker_player pp ON pp.People_ID = p.People_ID\nGROUP BY p.People_ID, p.Name\nORDER BY COUNT(pp.Final_Table_Made) ASC LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-20b",
+          "is_correct": false,
+          "latency_ms": 437.4,
+          "tokens_used": 493,
+          "row_count": 5,
+          "gold_row_count": 5,
+          "error_code": null,
+          "error_message": null
+        },
+        "A1": {
+          "generated_sql": "SELECT people.Name\nFROM poker_player\nJOIN people ON poker_player.People_ID = people.People_ID\nORDER BY poker_player.Final_Table_Made ASC LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-120b",
+          "is_correct": true,
+          "latency_ms": 5152.34,
+          "tokens_used": 1493,
+          "row_count": 5,
+          "gold_row_count": 5,
+          "error_code": null,
+          "error_message": null
+        },
+        "A2": {
+          "generated_sql": "SELECT people.Name\nFROM poker_player\nJOIN people ON poker_player.People_ID = people.People_ID\nORDER BY poker_player.Final_Table_Made ASC LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-120b",
+          "is_correct": true,
+          "latency_ms": 1527.03,
+          "tokens_used": 1483,
+          "row_count": 5,
+          "gold_row_count": 5,
+          "error_code": null,
+          "error_message": null
+        }
+      }
+    },
+    {
+      "question_id": 689,
+      "db_id": "voter_1",
+      "question": "List the vote ids, phone numbers and states of all votes.",
+      "gold_sql": "SELECT vote_id ,  phone_number ,  state FROM votes",
+      "runs": {
+        "A0": {
+          "generated_sql": "SELECT vote_id, phone_number, state FROM VOTES LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-20b",
+          "is_correct": true,
+          "latency_ms": 242.58,
+          "tokens_used": 455,
+          "row_count": 4,
+          "gold_row_count": 4,
+          "error_code": null,
+          "error_message": null
+        },
+        "A1": {
+          "generated_sql": "SELECT vote_id, phone_number, state FROM VOTES LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-120b",
+          "is_correct": true,
+          "latency_ms": 5468.45,
+          "tokens_used": 1374,
+          "row_count": 4,
+          "gold_row_count": 4,
+          "error_code": null,
+          "error_message": null
+        },
+        "A2": {
+          "generated_sql": "SELECT vote_id, phone_number, state FROM VOTES LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-20b",
+          "is_correct": true,
+          "latency_ms": 1439.95,
+          "tokens_used": 1314,
+          "row_count": 4,
+          "gold_row_count": 4,
+          "error_code": null,
+          "error_message": null
+        }
+      }
+    },
+    {
+      "question_id": 696,
+      "db_id": "voter_1",
+      "question": "What are the number of votes from state 'NY' or 'CA'?",
+      "gold_sql": "SELECT count(*) FROM votes WHERE state  =  'NY' OR state  =  'CA'",
+      "runs": {
+        "A0": {
+          "generated_sql": "SELECT COUNT(*) AS vote_count\nFROM VOTES\nWHERE state IN ('NY', 'CA') LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-20b",
+          "is_correct": true,
+          "latency_ms": 557.99,
+          "tokens_used": 477,
+          "row_count": 1,
+          "gold_row_count": 1,
+          "error_code": null,
+          "error_message": null
+        },
+        "A1": {
+          "generated_sql": "SELECT state, COUNT(*) AS vote_count\nFROM VOTES\nWHERE state = 'NY' OR state = 'CA'\nGROUP BY state LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-120b",
+          "is_correct": false,
+          "latency_ms": 4347.47,
+          "tokens_used": 1455,
+          "row_count": 2,
+          "gold_row_count": 1,
+          "error_code": null,
+          "error_message": null
+        },
+        "A2": {
+          "generated_sql": "SELECT COUNT(*) FROM VOTES WHERE state IN ('NY', 'CA') LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-20b",
+          "is_correct": true,
+          "latency_ms": 1678.75,
+          "tokens_used": 1422,
+          "row_count": 1,
+          "gold_row_count": 1,
+          "error_code": null,
+          "error_message": null
+        }
+      }
+    },
+    {
+      "question_id": 704,
+      "db_id": "world_1",
+      "question": "How many countries have a republic as their form of government?",
+      "gold_sql": "SELECT count(*) FROM country WHERE GovernmentForm  =  \"Republic\"",
+      "runs": {
+        "A0": {
+          "generated_sql": "SELECT COUNT(*) FROM country WHERE GovernmentForm = 'republic' LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-20b",
+          "is_correct": false,
+          "latency_ms": 1059.97,
+          "tokens_used": 554,
+          "row_count": 1,
+          "gold_row_count": 1,
+          "error_code": null,
+          "error_message": null
+        },
+        "A1": {
+          "generated_sql": "SELECT COUNT(*) AS count FROM country WHERE GovernmentForm = 'Republic' LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-120b",
+          "is_correct": true,
+          "latency_ms": 8539.62,
+          "tokens_used": 1310,
+          "row_count": 1,
+          "gold_row_count": 1,
+          "error_code": null,
+          "error_message": null
+        },
+        "A2": {
+          "generated_sql": "SELECT COUNT(*) FROM country WHERE GovernmentForm = 'republic' LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-20b",
+          "is_correct": false,
+          "latency_ms": 1367.75,
+          "tokens_used": 1279,
+          "row_count": 1,
+          "gold_row_count": 1,
+          "error_code": null,
+          "error_message": null
+        }
+      }
+    },
+    {
+      "question_id": 727,
+      "db_id": "world_1",
+      "question": "Give the total surface area covered by countries in Asia or Europe.",
+      "gold_sql": "SELECT sum(SurfaceArea) FROM country WHERE Continent  =  \"Asia\" OR Continent  =  \"Europe\"",
+      "runs": {
+        "A0": {
+          "generated_sql": "SELECT SUM(SurfaceArea) AS total_surface_area\nFROM country\nWHERE Continent IN ('Asia', 'Europe') LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-20b",
+          "is_correct": true,
+          "latency_ms": 556.74,
+          "tokens_used": 550,
+          "row_count": 1,
+          "gold_row_count": 1,
+          "error_code": null,
+          "error_message": null
+        },
+        "A1": {
+          "generated_sql": "SELECT SUM(SurfaceArea) AS total_surface_area\nFROM country\nWHERE Continent = 'Asia' OR Continent = 'Europe' LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-120b",
+          "is_correct": true,
+          "latency_ms": 2911.54,
+          "tokens_used": 1377,
+          "row_count": 1,
+          "gold_row_count": 1,
+          "error_code": null,
+          "error_message": null
+        },
+        "A2": {
+          "generated_sql": "SELECT SUM(SurfaceArea) AS total_surface_area\nFROM country\nWHERE Continent = 'Asia' OR Continent = 'Europe' LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-20b",
+          "is_correct": true,
+          "latency_ms": 7925.35,
+          "tokens_used": 1410,
+          "row_count": 1,
+          "gold_row_count": 1,
+          "error_code": null,
+          "error_message": null
+        }
+      }
+    },
+    {
+      "question_id": 735,
+      "db_id": "world_1",
+      "question": "How many different forms of governments are there in Africa?",
+      "gold_sql": "SELECT count(DISTINCT GovernmentForm) FROM country WHERE Continent  =  \"Africa\"",
+      "runs": {
+        "A0": {
+          "generated_sql": "SELECT COUNT(DISTINCT GovernmentForm) AS num_government_forms\nFROM country\nWHERE Continent = 'Africa' LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-20b",
+          "is_correct": true,
+          "latency_ms": 860.5,
+          "tokens_used": 550,
+          "row_count": 1,
+          "gold_row_count": 1,
+          "error_code": null,
+          "error_message": null
+        },
+        "A1": {
+          "generated_sql": "SELECT COUNT(DISTINCT GovernmentForm) AS count\nFROM country\nWHERE Continent = 'Africa' LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-120b",
+          "is_correct": true,
+          "latency_ms": 6494.57,
+          "tokens_used": 1354,
+          "row_count": 1,
+          "gold_row_count": 1,
+          "error_code": null,
+          "error_message": null
+        },
+        "A2": {
+          "generated_sql": "SELECT COUNT(DISTINCT GovernmentForm) FROM country WHERE Continent = 'Africa' LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-20b",
+          "is_correct": true,
+          "latency_ms": 3725.68,
+          "tokens_used": 1398,
+          "row_count": 1,
+          "gold_row_count": 1,
+          "error_code": null,
+          "error_message": null
+        }
+      }
+    },
+    {
+      "question_id": 740,
+      "db_id": "world_1",
+      "question": "What is name of the country that speaks the largest number of languages?",
+      "gold_sql": "SELECT T1.Name FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code  =  T2.CountryCode GROUP BY T1.Name ORDER BY COUNT(*) DESC LIMIT 1",
+      "runs": {
+        "A0": {
+          "generated_sql": "SELECT c.Name\nFROM country c\nJOIN countrylanguage cl ON c.Code = cl.CountryCode\nGROUP BY c.Code, c.Name\nORDER BY COUNT(*) DESC\nLIMIT 1",
+          "status": "success",
+          "model_used": "openai/gpt-oss-20b",
+          "is_correct": false,
+          "latency_ms": 484.84,
+          "tokens_used": 569,
+          "row_count": 1,
+          "gold_row_count": 1,
+          "error_code": null,
+          "error_message": null
+        },
+        "A1": {
+          "generated_sql": "SELECT country.Name\nFROM country\nJOIN countrylanguage ON country.Code = countrylanguage.CountryCode\nGROUP BY country.Code, country.Name\nORDER BY COUNT(DISTINCT countrylanguage.Language) DESC\nLIMIT 1",
+          "status": "success",
+          "model_used": "openai/gpt-oss-120b",
+          "is_correct": false,
+          "latency_ms": 5885.34,
+          "tokens_used": 1702,
+          "row_count": 1,
+          "gold_row_count": 1,
+          "error_code": null,
+          "error_message": null
+        },
+        "A2": {
+          "generated_sql": "SELECT country.Name\nFROM country\nJOIN countrylanguage ON country.Code = countrylanguage.CountryCode\nGROUP BY country.Code, country.Name\nORDER BY COUNT(countrylanguage.Language) DESC\nLIMIT 1",
+          "status": "success",
+          "model_used": "openai/gpt-oss-120b",
+          "is_correct": false,
+          "latency_ms": 2191.66,
+          "tokens_used": 1604,
+          "row_count": 1,
+          "gold_row_count": 1,
+          "error_code": null,
+          "error_message": null
+        }
+      }
+    },
+    {
+      "question_id": 747,
+      "db_id": "world_1",
+      "question": "Give the names of nations that speak both English and French.",
+      "gold_sql": "SELECT T1.Name FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code  =  T2.CountryCode WHERE T2.Language  =  \"English\" INTERSECT SELECT T1.Name FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code  =  T2.CountryCode WHERE T2.Language  =  \"French\"",
+      "runs": {
+        "A0": {
+          "generated_sql": "SELECT DISTINCT c.Name\nFROM country c\nJOIN countrylanguage cl1 ON c.Code = cl1.CountryCode\nJOIN countrylanguage cl2 ON c.Code = cl2.CountryCode\nWHERE cl1.Language = 'English'\n  AND cl2.Language = 'French' LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-20b",
+          "is_correct": true,
+          "latency_ms": 725.15,
+          "tokens_used": 577,
+          "row_count": 6,
+          "gold_row_count": 6,
+          "error_code": null,
+          "error_message": null
+        },
+        "A1": {
+          "generated_sql": "SELECT c.Name\nFROM country c\nJOIN countrylanguage cl ON c.Code = cl.CountryCode\nWHERE cl.Language IN ('English', 'French')\nGROUP BY c.Name\nHAVING COUNT(DISTINCT cl.Language) = 2 LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-120b",
+          "is_correct": true,
+          "latency_ms": 7409.22,
+          "tokens_used": 1699,
+          "row_count": 6,
+          "gold_row_count": 6,
+          "error_code": null,
+          "error_message": null
+        },
+        "A2": {
+          "generated_sql": "SELECT c.Name\nFROM country c\nJOIN countrylanguage cl ON c.Code = cl.CountryCode\nWHERE cl.Language IN ('English', 'French')\nGROUP BY c.Name\nHAVING COUNT(DISTINCT cl.Language) = 2 LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-120b",
+          "is_correct": true,
+          "latency_ms": 2596.62,
+          "tokens_used": 1679,
+          "row_count": 6,
+          "gold_row_count": 6,
+          "error_code": null,
+          "error_message": null
+        }
+      }
+    },
+    {
+      "question_id": 758,
+      "db_id": "world_1",
+      "question": "Which languages are spoken by only one country in republic governments?",
+      "gold_sql": "SELECT T2.Language FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code  =  T2.CountryCode WHERE T1.GovernmentForm  =  \"Republic\" GROUP BY T2.Language HAVING COUNT(*)  =  1",
+      "runs": {
+        "A0": {
+          "generated_sql": "SELECT cl.Language\nFROM countrylanguage cl\nJOIN country c ON cl.CountryCode = c.Code\nWHERE c.GovernmentForm = 'Republic'\nGROUP BY cl.Language\nHAVING COUNT(*) = 1 LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-20b",
+          "is_correct": false,
+          "latency_ms": 1301.45,
+          "tokens_used": 595,
+          "row_count": 200,
+          "gold_row_count": 258,
+          "error_code": null,
+          "error_message": null
+        },
+        "A1": {
+          "generated_sql": "SELECT cl.Language\nFROM countrylanguage AS cl\nJOIN country AS c ON cl.CountryCode = c.Code\nWHERE c.GovernmentForm = 'Republic'\nGROUP BY cl.Language\nHAVING COUNT(DISTINCT c.Code) = 1 LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-120b",
+          "is_correct": false,
+          "latency_ms": 5682.42,
+          "tokens_used": 1626,
+          "row_count": 200,
+          "gold_row_count": 258,
+          "error_code": null,
+          "error_message": null
+        },
+        "A2": {
+          "generated_sql": "SELECT countrylanguage.Language\nFROM country\nJOIN countrylanguage ON countrylanguage.CountryCode = country.Code\nWHERE country.GovernmentForm = 'republic'\nGROUP BY countrylanguage.Language\nHAVING COUNT(DISTINCT country.Code) = 1 LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-20b",
+          "is_correct": false,
+          "latency_ms": 1682.05,
+          "tokens_used": 1525,
+          "row_count": 0,
+          "gold_row_count": 258,
+          "error_code": null,
+          "error_message": null
+        }
+      }
+    },
+    {
+      "question_id": 775,
+      "db_id": "world_1",
+      "question": "Which African countries have a smaller population than that of any country in Asia?",
+      "gold_sql": "SELECT Name FROM country WHERE Continent  =  \"Africa\"  AND population  <  (SELECT min(population) FROM country WHERE Continent  =  \"Asia\")",
+      "runs": {
+        "A0": {
+          "generated_sql": "SELECT Name\nFROM country\nWHERE Continent = 'Africa'\n  AND Population < (SELECT MIN(Population) FROM country WHERE Continent = 'Asia') LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-20b",
+          "is_correct": true,
+          "latency_ms": 1058.62,
+          "tokens_used": 642,
+          "row_count": 5,
+          "gold_row_count": 5,
+          "error_code": null,
+          "error_message": null
+        },
+        "A1": {
+          "generated_sql": "SELECT Name, Population\nFROM country\nWHERE Continent = 'Africa'\n  AND Population < (\n    SELECT MIN(Population)\n    FROM country\n    WHERE Continent = 'Asia'\n  ) LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-120b",
+          "is_correct": false,
+          "latency_ms": 6892.51,
+          "tokens_used": 1759,
+          "row_count": 5,
+          "gold_row_count": 5,
+          "error_code": null,
+          "error_message": null
+        },
+        "A2": {
+          "generated_sql": "SELECT Name, Population\nFROM country\nWHERE Continent = 'Africa'\n  AND Population < (\n    SELECT MIN(Population)\n    FROM country\n    WHERE Continent = 'Asia'\n  )\nORDER BY Population ASC LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-120b",
+          "is_correct": false,
+          "latency_ms": 2432.51,
+          "tokens_used": 1848,
+          "row_count": 5,
+          "gold_row_count": 5,
+          "error_code": null,
+          "error_message": null
+        }
+      }
+    },
+    {
+      "question_id": 777,
+      "db_id": "world_1",
+      "question": "What are the Asian countries which have a population larger than that of any country in Africa?",
+      "gold_sql": "SELECT Name FROM country WHERE Continent  =  \"Asia\"  AND population  >  (SELECT min(population) FROM country WHERE Continent  =  \"Africa\")",
+      "runs": {
+        "A0": {
+          "generated_sql": "SELECT c.Code, c.Name, c.Population\nFROM country c\nWHERE c.Continent = 'Asia'\n  AND c.Population > (\n      SELECT MAX(a.Population)\n      FROM country a\n      WHERE a.Continent = 'Africa'\n  ) LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-20b",
+          "is_correct": false,
+          "latency_ms": 1370.78,
+          "tokens_used": 589,
+          "row_count": 6,
+          "gold_row_count": 51,
+          "error_code": null,
+          "error_message": null
+        },
+        "A1": {
+          "generated_sql": "SELECT Name, Population\nFROM country\nWHERE Continent = 'Asia'\n  AND Population > (\n    SELECT MAX(Population)\n    FROM country\n    WHERE Continent = 'Africa'\n  ) LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-120b",
+          "is_correct": false,
+          "latency_ms": 6297.87,
+          "tokens_used": 1632,
+          "row_count": 6,
+          "gold_row_count": 51,
+          "error_code": null,
+          "error_message": null
+        },
+        "A2": {
+          "generated_sql": "SELECT Name, Population\nFROM country\nWHERE Continent = 'Asia'\n  AND Population > (SELECT MAX(Population) FROM country WHERE Continent = 'Africa')\nORDER BY Population DESC LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-120b",
+          "is_correct": false,
+          "latency_ms": 1772.59,
+          "tokens_used": 1696,
+          "row_count": 6,
+          "gold_row_count": 51,
+          "error_code": null,
+          "error_message": null
+        }
+      }
+    },
+    {
+      "question_id": 778,
+      "db_id": "world_1",
+      "question": "What are the country codes for countries that do not speak English?",
+      "gold_sql": "SELECT CountryCode FROM countrylanguage EXCEPT SELECT CountryCode FROM countrylanguage WHERE LANGUAGE  =  \"English\"",
+      "runs": {
+        "A0": {
+          "generated_sql": "SELECT c.Code\nFROM country c\nWHERE NOT EXISTS (\n    SELECT 1\n    FROM countrylanguage cl\n    WHERE cl.CountryCode = c.Code\n      AND cl.Language = 'English'\n) LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-20b",
+          "is_correct": false,
+          "latency_ms": 353.77,
+          "tokens_used": 582,
+          "row_count": 179,
+          "gold_row_count": 173,
+          "error_code": null,
+          "error_message": null
+        },
+        "A1": {
+          "generated_sql": "SELECT country.Code\nFROM country\nWHERE country.Code NOT IN (\n    SELECT CountryCode\n    FROM countrylanguage\n    WHERE Language = 'English'\n) LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-120b",
+          "is_correct": false,
+          "latency_ms": 6086.78,
+          "tokens_used": 1568,
+          "row_count": 179,
+          "gold_row_count": 173,
+          "error_code": null,
+          "error_message": null
+        },
+        "A2": {
+          "generated_sql": "SELECT c.Code\nFROM country AS c\nWHERE NOT EXISTS (\n    SELECT 1\n    FROM countrylanguage AS cl\n    WHERE cl.CountryCode = c.Code\n      AND cl.Language = 'English'\n) LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-120b",
+          "is_correct": false,
+          "latency_ms": 1915.87,
+          "tokens_used": 1578,
+          "row_count": 179,
+          "gold_row_count": 173,
+          "error_code": null,
+          "error_message": null
+        }
+      }
+    },
+    {
+      "question_id": 810,
+      "db_id": "world_1",
+      "question": "What is the total population and average area of countries in the continent of North America whose area is bigger than 3000 ?",
+      "gold_sql": "select sum(population) ,  avg(surfacearea) from country where continent  =  \"north america\" and surfacearea  >  3000",
+      "runs": {
+        "A0": {
+          "generated_sql": "SELECT SUM(Population), AVG(SurfaceArea) FROM country WHERE Continent = 'North America' AND SurfaceArea > 3000 LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-20b",
+          "is_correct": false,
+          "latency_ms": 754.16,
+          "tokens_used": 598,
+          "row_count": 1,
+          "gold_row_count": 1,
+          "error_code": null,
+          "error_message": null
+        },
+        "A1": {
+          "generated_sql": "SELECT SUM(Population) AS total_population, AVG(SurfaceArea) AS average_area\nFROM country\nWHERE Continent = 'North America' AND SurfaceArea > 3000 LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-120b",
+          "is_correct": false,
+          "latency_ms": 7517.09,
+          "tokens_used": 1609,
+          "row_count": 1,
+          "gold_row_count": 1,
+          "error_code": null,
+          "error_message": null
+        },
+        "A2": {
+          "generated_sql": "SELECT SUM(Population) AS total_population, AVG(SurfaceArea) AS average_area\nFROM country\nWHERE Continent = 'North America' AND SurfaceArea > 3000 LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-20b",
+          "is_correct": false,
+          "latency_ms": 1467.85,
+          "tokens_used": 1565,
+          "row_count": 1,
+          "gold_row_count": 1,
+          "error_code": null,
+          "error_message": null
+        }
+      }
+    },
+    {
+      "question_id": 821,
+      "db_id": "world_1",
+      "question": "Return the codes of countries for which Spanish is the predominantly spoken language.",
+      "gold_sql": "SELECT CountryCode ,  max(Percentage) FROM countrylanguage WHERE LANGUAGE  =  \"Spanish\" GROUP BY CountryCode",
+      "runs": {
+        "A0": {
+          "generated_sql": "SELECT cl.CountryCode\nFROM countrylanguage cl\nWHERE cl.Language = 'Spanish'\n  AND cl.Percentage = (\n    SELECT MAX(Percentage)\n    FROM countrylanguage\n    WHERE CountryCode = cl.CountryCode\n  ) LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-20b",
+          "is_correct": false,
+          "latency_ms": 555.34,
+          "tokens_used": 593,
+          "row_count": 21,
+          "gold_row_count": 28,
+          "error_code": null,
+          "error_message": null
+        },
+        "A1": {
+          "generated_sql": "SELECT c.Code\nFROM country c\nJOIN countrylanguage cl ON cl.CountryCode = c.Code\nWHERE cl.Language = 'Spanish'\n  AND NOT EXISTS (\n    SELECT 1\n    FROM countrylanguage cl2\n    WHERE cl2.CountryCode = c.Code\n      AND cl2.Percentage > cl.Percentage\n  ) LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-120b",
+          "is_correct": false,
+          "latency_ms": 5726.66,
+          "tokens_used": 1822,
+          "row_count": 21,
+          "gold_row_count": 28,
+          "error_code": null,
+          "error_message": null
+        },
+        "A2": {
+          "generated_sql": "SELECT c.Code\nFROM country c\nJOIN countrylanguage cl ON cl.CountryCode = c.Code\nWHERE cl.Language = 'Spanish'\n  AND cl.Percentage = (\n    SELECT MAX(cl2.Percentage)\n    FROM countrylanguage cl2\n    WHERE cl2.CountryCode = c.Code\n  ) LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-20b",
+          "is_correct": false,
+          "latency_ms": 1385.47,
+          "tokens_used": 1780,
+          "row_count": 21,
+          "gold_row_count": 28,
+          "error_code": null,
+          "error_message": null
+        }
+      }
+    },
+    {
+      "question_id": 859,
+      "db_id": "orchestra",
+      "question": "Count the number of orchestras that have CD or DVD as their record format.",
+      "gold_sql": "SELECT COUNT(*) FROM orchestra WHERE Major_Record_Format  =  \"CD\" OR Major_Record_Format  =  \"DVD\"",
+      "runs": {
+        "A0": {
+          "generated_sql": "SELECT COUNT(*) FROM orchestra WHERE Major_Record_Format IN ('CD', 'DVD') LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-20b",
+          "is_correct": true,
+          "latency_ms": 340.36,
+          "tokens_used": 548,
+          "row_count": 1,
+          "gold_row_count": 1,
+          "error_code": null,
+          "error_message": null
+        },
+        "A1": {
+          "generated_sql": "SELECT COUNT(*) FROM orchestra WHERE Major_Record_Format IN ('CD', 'DVD') LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-120b",
+          "is_correct": true,
+          "latency_ms": 6433.16,
+          "tokens_used": 1451,
+          "row_count": 1,
+          "gold_row_count": 1,
+          "error_code": null,
+          "error_message": null
+        },
+        "A2": {
+          "generated_sql": "SELECT COUNT(*) FROM orchestra WHERE Major_Record_Format IN ('CD', 'DVD') LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-20b",
+          "is_correct": true,
+          "latency_ms": 6165.96,
+          "tokens_used": 1335,
+          "row_count": 1,
+          "gold_row_count": 1,
+          "error_code": null,
+          "error_message": null
+        }
+      }
+    },
+    {
+      "question_id": 864,
+      "db_id": "network_1",
+      "question": "Show the names and grades of each high schooler.",
+      "gold_sql": "SELECT name ,  grade FROM Highschooler",
+      "runs": {
+        "A0": {
+          "generated_sql": "SELECT name, grade FROM Highschooler LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-20b",
+          "is_correct": true,
+          "latency_ms": 450.74,
+          "tokens_used": 454,
+          "row_count": 16,
+          "gold_row_count": 16,
+          "error_code": null,
+          "error_message": null
+        },
+        "A1": {
+          "generated_sql": "SELECT name, grade FROM Highschooler LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-120b",
+          "is_correct": true,
+          "latency_ms": 5166.77,
+          "tokens_used": 1220,
+          "row_count": 16,
+          "gold_row_count": 16,
+          "error_code": null,
+          "error_message": null
+        },
+        "A2": {
+          "generated_sql": "SELECT name, grade FROM Highschooler LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-20b",
+          "is_correct": true,
+          "latency_ms": 2806.36,
+          "tokens_used": 1201,
+          "row_count": 16,
+          "gold_row_count": 16,
+          "error_code": null,
+          "error_message": null
+        }
+      }
+    },
+    {
+      "question_id": 865,
+      "db_id": "network_1",
+      "question": "What are the names and grades for each high schooler?",
+      "gold_sql": "SELECT name ,  grade FROM Highschooler",
+      "runs": {
+        "A0": {
+          "generated_sql": "SELECT name, grade FROM Highschooler LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-20b",
+          "is_correct": true,
+          "latency_ms": 346.58,
+          "tokens_used": 455,
+          "row_count": 16,
+          "gold_row_count": 16,
+          "error_code": null,
+          "error_message": null
+        },
+        "A1": {
+          "generated_sql": "SELECT name, grade FROM Highschooler LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-120b",
+          "is_correct": true,
+          "latency_ms": 1677.8,
+          "tokens_used": 1289,
+          "row_count": 16,
+          "gold_row_count": 16,
+          "error_code": null,
+          "error_message": null
+        },
+        "A2": {
+          "generated_sql": "SELECT name, grade FROM Highschooler LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-20b",
+          "is_correct": true,
+          "latency_ms": 6883.5,
+          "tokens_used": 1230,
+          "row_count": 16,
+          "gold_row_count": 16,
+          "error_code": null,
+          "error_message": null
+        }
+      }
+    },
+    {
+      "question_id": 919,
+      "db_id": "dog_kennels",
+      "question": "Find the states where both owners and professionals live.",
+      "gold_sql": "SELECT state FROM Owners INTERSECT SELECT state FROM Professionals",
+      "runs": {
+        "A0": {
+          "generated_sql": "SELECT DISTINCT o.state\nFROM Owners o\nWHERE o.state IN (SELECT p.state FROM Professionals p) LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-20b",
+          "is_correct": true,
+          "latency_ms": 452.77,
+          "tokens_used": 851,
+          "row_count": 3,
+          "gold_row_count": 3,
+          "error_code": null,
+          "error_message": null
+        },
+        "A1": {
+          "generated_sql": "SELECT state FROM Owners\nINTERSECT\nSELECT state FROM Professionals LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-120b",
+          "is_correct": true,
+          "latency_ms": 7619.59,
+          "tokens_used": 1680,
+          "row_count": 3,
+          "gold_row_count": 3,
+          "error_code": null,
+          "error_message": null
+        },
+        "A2": {
+          "generated_sql": "SELECT state FROM Owners\nINTERSECT\nSELECT state FROM Professionals LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-120b",
+          "is_correct": true,
+          "latency_ms": 2091.77,
+          "tokens_used": 1681,
+          "row_count": 3,
+          "gold_row_count": 3,
+          "error_code": null,
+          "error_message": null
+        }
+      }
+    },
+    {
+      "question_id": 928,
+      "db_id": "dog_kennels",
+      "question": "Which professional did not operate any treatment on dogs? List the professional's id, role and email.",
+      "gold_sql": "SELECT professional_id ,  role_code ,  email_address FROM Professionals EXCEPT SELECT T1.professional_id ,  T1.role_code ,  T1.email_address FROM Professionals AS T1 JOIN Treatments AS T2 ON T1.professional_id  =  T2.professional_id",
+      "runs": {
+        "A0": {
+          "generated_sql": "SELECT professional_id, role_code, email_address\nFROM Professionals\nLEFT JOIN Treatments ON Professionals.professional_id = Treatments.professional_id\nWHERE Treatments.treatment_id IS NULL;",
+          "status": "error",
+          "model_used": "openai/gpt-oss-20b",
+          "is_correct": false,
+          "latency_ms": 857.94,
+          "tokens_used": 833,
+          "row_count": 0,
+          "gold_row_count": 7,
+          "error_code": "UNKNOWN_TABLE_OR_COLUMN",
+          "error_message": "Unknown column reference: Column 'professional_id' could not be resolved"
+        },
+        "A1": {
+          "generated_sql": "SELECT professional_id, role_code, email_address\nFROM Professionals\nWHERE professional_id NOT IN (SELECT professional_id FROM Treatments) LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-120b",
+          "is_correct": true,
+          "latency_ms": 7417.76,
+          "tokens_used": 1744,
+          "row_count": 7,
+          "gold_row_count": 7,
+          "error_code": null,
+          "error_message": null
+        },
+        "A2": {
+          "generated_sql": "SELECT p.professional_id, p.role_code, p.email_address\nFROM Professionals AS p\nLEFT JOIN Treatments AS t ON p.professional_id = t.professional_id\nWHERE t.treatment_id IS NULL LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-120b",
+          "is_correct": true,
+          "latency_ms": 1584.26,
+          "tokens_used": 1780,
+          "row_count": 7,
+          "gold_row_count": 7,
+          "error_code": null,
+          "error_message": null
+        }
+      }
+    },
+    {
+      "question_id": 939,
+      "db_id": "dog_kennels",
+      "question": "Give me the description of the treatment type whose total cost is the lowest.",
+      "gold_sql": "SELECT T1.treatment_type_description FROM Treatment_types AS T1 JOIN Treatments AS T2 ON T1.treatment_type_code  =  T2.treatment_type_code GROUP BY T1.treatment_type_code ORDER BY sum(cost_of_treatment) ASC LIMIT 1",
+      "runs": {
+        "A0": {
+          "generated_sql": "SELECT tt.treatment_type_description\nFROM Treatment_Types tt\nJOIN Treatments t ON tt.treatment_type_code = t.treatment_type_code\nGROUP BY tt.treatment_type_code, tt.treatment_type_description\nORDER BY SUM(t.cost_of_treatment) ASC\nLIMIT 1",
+          "status": "success",
+          "model_used": "openai/gpt-oss-20b",
+          "is_correct": true,
+          "latency_ms": 1273.54,
+          "tokens_used": 920,
+          "row_count": 1,
+          "gold_row_count": 1,
+          "error_code": null,
+          "error_message": null
+        },
+        "A1": {
+          "generated_sql": "SELECT tt.treatment_type_description\nFROM Treatments t\nJOIN Treatment_Types tt ON t.treatment_type_code = tt.treatment_type_code\nGROUP BY tt.treatment_type_code, tt.treatment_type_description\nORDER BY SUM(t.cost_of_treatment) ASC\nLIMIT 1",
+          "status": "success",
+          "model_used": "openai/gpt-oss-120b",
+          "is_correct": true,
+          "latency_ms": 4131.76,
+          "tokens_used": 1593,
+          "row_count": 1,
+          "gold_row_count": 1,
+          "error_code": null,
+          "error_message": null
+        },
+        "A2": {
+          "generated_sql": "SELECT Treatment_Types.treatment_type_description\nFROM Treatments\nJOIN Treatment_Types\n  ON Treatments.treatment_type_code = Treatment_Types.treatment_type_code\nGROUP BY Treatment_Types.treatment_type_code, Treatment_Types.treatment_type_description\nORDER BY SUM(Treatments.cost_of_treatment) ASC\nLIMIT 1",
+          "status": "success",
+          "model_used": "openai/gpt-oss-20b",
+          "is_correct": true,
+          "latency_ms": 3095.3,
+          "tokens_used": 1586,
+          "row_count": 1,
+          "gold_row_count": 1,
+          "error_code": null,
+          "error_message": null
+        }
+      }
+    },
+    {
+      "question_id": 940,
+      "db_id": "dog_kennels",
+      "question": "Which owner has paid the largest amount of money in total for their dogs? Show the owner id and zip code.",
+      "gold_sql": "SELECT T1.owner_id ,  T1.zip_code FROM Owners AS T1 JOIN Dogs AS T2 ON T1.owner_id  =  T2.owner_id JOIN Treatments AS T3 ON T2.dog_id  =  T3.dog_id GROUP BY T1.owner_id ORDER BY sum(T3.cost_of_treatment) DESC LIMIT 1",
+      "runs": {
+        "A0": {
+          "generated_sql": "SELECT o.owner_id, o.zip_code\nFROM Owners o\nJOIN Dogs d ON o.owner_id = d.owner_id\nJOIN Treatments t ON d.dog_id = t.dog_id\nGROUP BY o.owner_id, o.zip_code\nORDER BY SUM(t.cost_of_treatment) DESC\nLIMIT 1",
+          "status": "success",
+          "model_used": "openai/gpt-oss-20b",
+          "is_correct": true,
+          "latency_ms": 1273.98,
+          "tokens_used": 943,
+          "row_count": 1,
+          "gold_row_count": 1,
+          "error_code": null,
+          "error_message": null
+        },
+        "A1": {
+          "generated_sql": "SELECT o.owner_id, o.zip_code\nFROM Owners o\nJOIN Dogs d ON o.owner_id = d.owner_id\nJOIN Treatments t ON d.dog_id = t.dog_id\nGROUP BY o.owner_id, o.zip_code\nORDER BY SUM(t.cost_of_treatment) DESC\nLIMIT 1",
+          "status": "success",
+          "model_used": "openai/gpt-oss-120b",
+          "is_correct": true,
+          "latency_ms": 10898.19,
+          "tokens_used": 2184,
+          "row_count": 1,
+          "gold_row_count": 1,
+          "error_code": null,
+          "error_message": null
+        },
+        "A2": {
+          "generated_sql": "SELECT Owners.owner_id, Owners.zip_code\nFROM Owners\nJOIN Dogs ON Owners.owner_id = Dogs.owner_id\nJOIN Treatments ON Dogs.dog_id = Treatments.dog_id\nGROUP BY Owners.owner_id, Owners.zip_code\nORDER BY SUM(Treatments.cost_of_treatment) DESC\nLIMIT 1",
+          "status": "success",
+          "model_used": "openai/gpt-oss-20b",
+          "is_correct": true,
+          "latency_ms": 9569.71,
+          "tokens_used": 2097,
+          "row_count": 1,
+          "gold_row_count": 1,
+          "error_code": null,
+          "error_message": null
+        }
+      }
+    },
+    {
+      "question_id": 946,
+      "db_id": "dog_kennels",
+      "question": "List the date of each treatment, together with the first name of the professional who operated it.",
+      "gold_sql": "SELECT T1.date_of_treatment ,  T2.first_name FROM Treatments AS T1 JOIN Professionals AS T2 ON T1.professional_id  =  T2.professional_id",
+      "runs": {
+        "A0": {
+          "generated_sql": "SELECT Treatments.date_of_treatment, Professionals.first_name\nFROM Treatments\nJOIN Professionals ON Treatments.professional_id = Professionals.professional_id LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-20b",
+          "is_correct": true,
+          "latency_ms": 843.9,
+          "tokens_used": 837,
+          "row_count": 15,
+          "gold_row_count": 15,
+          "error_code": null,
+          "error_message": null
+        },
+        "A1": {
+          "generated_sql": "SELECT Treatments.date_of_treatment, Professionals.first_name\nFROM Treatments\nJOIN Professionals ON Treatments.professional_id = Professionals.professional_id LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-120b",
+          "is_correct": true,
+          "latency_ms": 13565.7,
+          "tokens_used": 1773,
+          "row_count": 15,
+          "gold_row_count": 15,
+          "error_code": null,
+          "error_message": null
+        },
+        "A2": {
+          "generated_sql": "SELECT Treatments.date_of_treatment, Professionals.first_name\nFROM Treatments\nJOIN Professionals ON Treatments.professional_id = Professionals.professional_id LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-120b",
+          "is_correct": true,
+          "latency_ms": 1883.59,
+          "tokens_used": 1769,
+          "row_count": 15,
+          "gold_row_count": 15,
+          "error_code": null,
+          "error_message": null
+        }
+      }
+    },
+    {
+      "question_id": 1022,
+      "db_id": "singer",
+      "question": "Show the names of singers that have more than one song.",
+      "gold_sql": "SELECT T1.Name FROM singer AS T1 JOIN song AS T2 ON T1.Singer_ID  =  T2.Singer_ID GROUP BY T1.Name HAVING COUNT(*)  >  1",
+      "runs": {
+        "A0": {
+          "generated_sql": "SELECT s.Name\nFROM singer s\nJOIN song sy ON s.Singer_ID = sy.Singer_ID\nGROUP BY s.Singer_ID, s.Name\nHAVING COUNT(sy.Song_ID) > 1 LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-20b",
+          "is_correct": true,
+          "latency_ms": 551.49,
+          "tokens_used": 463,
+          "row_count": 2,
+          "gold_row_count": 2,
+          "error_code": null,
+          "error_message": null
+        },
+        "A1": {
+          "generated_sql": "SELECT singer.Name\nFROM singer\nJOIN song ON song.Singer_ID = singer.Singer_ID\nGROUP BY singer.Singer_ID, singer.Name\nHAVING COUNT(song.Song_ID) > 1 LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-120b",
+          "is_correct": true,
+          "latency_ms": 4341.28,
+          "tokens_used": 1507,
+          "row_count": 2,
+          "gold_row_count": 2,
+          "error_code": null,
+          "error_message": null
+        },
+        "A2": {
+          "generated_sql": "SELECT singer.Name\nFROM singer\nJOIN song ON song.Singer_ID = singer.Singer_ID\nGROUP BY singer.Singer_ID, singer.Name\nHAVING COUNT(song.Song_ID) > 1 LIMIT 200",
+          "status": "success",
+          "model_used": "openai/gpt-oss-20b",
+          "is_correct": true,
+          "latency_ms": 4438.71,
+          "tokens_used": 1402,
+          "row_count": 2,
+          "gold_row_count": 2,
+          "error_code": null,
+          "error_message": null
+        }
+      }
+    }
+  ]
+}
