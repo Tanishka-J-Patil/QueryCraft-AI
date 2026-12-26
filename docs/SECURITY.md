@@ -41,10 +41,10 @@ flowchart TD
 
 ---
 
-## 3. Honest Intent Boundary & No DB Bleed
-- **Path Separation**: The `coordinate_query` orchestrator strictly partitions requests into `database` vs `general`.
-- **Zero DB Access on General Path**: The general QA path (`app/services/general_qa.py`) does not instantiate database connections, execute SQL, or inspect schemas.
-- **Honest Refusal**: Inquiries requesting live stock prices, weather, news, or external system state return an explicit disclaimer rather than hallucinating or attempting external network access.
+## 3. Database-Only Intent Boundary
+- **Database Selection Required**: The coordinator rejects requests without a selected database before intent validation.
+- **Unsupported Question Rejection**: Conceptual, conversational, and unrelated questions return a friendly database-query-only message without invoking the Groq client.
+- **No Unsupported-Question LLM Call**: Unsupported questions never enter SQL generation, schema inspection, or model completion.
 
 ---
 

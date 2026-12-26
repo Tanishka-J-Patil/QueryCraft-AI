@@ -1,22 +1,24 @@
 """
 Integration test for POST /api/query endpoint.
 Verifies:
-- General question routes to GeneralResponse (no DB access, no SQL)
-- Live external data question returns honest refusal
+- Conceptual questions are rejected without an LLM call
+- Live external data questions are rejected without an LLM call
+- Database selection is mandatory
 - Ambiguous question returns clarification
 - Database question with registered DB executes and returns rows
 """
 from __future__ import annotations
 
 import sqlite3
-from unittest.mock import MagicMock, patch
+from unittest.mock import patch
+
 import pytest
 from fastapi.testclient import TestClient
 
+import app.services.db_registry as reg_module
 from app.core.config import get_settings
 from app.main import app
 from app.providers.groq_client import CompletionResult
-import app.services.db_registry as reg_module
 
 
 @pytest.fixture
@@ -41,8 +43,11 @@ def query_client(tmp_path, monkeypatch):
     get_settings.cache_clear()
 
 
-def test_general_question_returns_answer_no_sql(query_client):
-    with patch("app.providers.groq_client.GroqClient.complete") as mock_complete:
+def test_conceptual_question_is_rejected_without_llm_call(query_client):
+    with (
+        patch("app.providers.groq_client.GroqClient.complete") as mock_complete,
+        patch("app.services.coordinator.get_inspector") as mock_inspector,
+    ):
         mock_complete.return_value = CompletionResult(
             content="Normalization organizes database tables to reduce redundancy.",
             model="openai/gpt-oss-20b",
@@ -52,20 +57,44 @@ def test_general_question_returns_answer_no_sql(query_client):
             latency_ms=150.0,
         )
 
-        resp = query_client.post("/api/query", json={"question": "What is normalization?"})
+        resp = query_client.post(
+            "/api/query",
+            json={"question": "What is normalization?", "database_id": "shop_db"},
+        )
         assert resp.status_code == 200
         data = resp.json()
-        assert data["intent"] == "general"
-        assert "Normalization organizes" in data["answer"]
-        assert "sql" not in data
+        assert data["intent"] == "database"
+        assert data["status"] == "unsupported"
+        assert data["error"]["code"] == "UNSUPPORTED_QUESTION"
+        assert data["error"]["message"] == (
+            "QueryCraft is designed exclusively for database queries. "
+            "Please enter a question that retrieves information from your selected database."
+        )
+        assert data["sql"] is None
+        mock_complete.assert_not_called()
+        mock_inspector.assert_not_called()
 
 
-def test_live_data_refusal(query_client):
-    resp = query_client.post("/api/query", json={"question": "What is the weather in Tokyo?"})
+def test_live_data_question_is_rejected_without_llm_call(query_client):
+    resp = query_client.post(
+        "/api/query",
+        json={"question": "What is the weather in Tokyo?", "database_id": "shop_db"},
+    )
     assert resp.status_code == 200
     data = resp.json()
-    assert data["intent"] == "general"
-    assert "live or real-time external data" in data["answer"]
+    assert data["intent"] == "database"
+    assert data["status"] == "unsupported"
+    assert data["error"]["code"] == "UNSUPPORTED_QUESTION"
+
+
+def test_database_selection_is_mandatory(query_client):
+    resp = query_client.post("/api/query", json={"question": "List all products"})
+    assert resp.status_code == 200
+    data = resp.json()
+    assert data["intent"] == "database"
+    assert data["status"] == "error"
+    assert data["error"]["code"] == "DATABASE_NOT_FOUND"
+    assert data["error"]["message"] == "Please select a database to query."
 
 
 def test_database_query_returns_rows(query_client):

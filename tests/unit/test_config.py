@@ -10,7 +10,7 @@ def test_default_config_loads() -> None:
     s = Settings()
     assert s.app_env == "development"
     assert s.app_host == "127.0.0.1"
-    assert s.app_port == 8000
+    assert s.app_port == 8001
     assert s.llm_provider == "groq"
     assert s.default_configuration == "A2"
     assert s.max_question_chars == 1000

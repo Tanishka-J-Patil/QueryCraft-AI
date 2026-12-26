@@ -2,15 +2,14 @@
 ======================================================================
 0. PROJECT SUMMARY
 ======================================================================
-QueryCraft AI is an API-backed natural-language database assistant with two separate paths:
+QueryCraft AI is an API-backed natural-language database assistant with one request path:
 
 1. Database question answering (NL-to-SQL): the user asks an English question about the
    selected SQLite database. The system inspects the real schema, decides whether the question
    is answerable, generates SQL, validates it, executes it read-only, and returns the SQL plus
    the actual result rows.
-2. General-purpose question answering: for questions unrelated to the database (for example
-   "What is machine learning?") it answers like a normal LLM chat. This path must never
-   generate or execute SQL and never touch the database.
+2. Unsupported questions: conceptual, conversational, or unrelated inputs are rejected with
+   a friendly database-query-only message. They must never invoke an LLM or touch the database.
 
 Live users can type any question; the system is NOT limited to Spider questions. Spider is
 used only for offline benchmarking.
@@ -26,7 +25,7 @@ The project compares three database-query configurations:
 
 Decisions already made:
 - Database engine: SQLite. API framework: FastAPI. SQL parsing/validation: SQLGlot.
-- Provider: Groq. Small model (A2 simple / general default): openai/gpt-oss-20b.
+- Provider: Groq. Small model (A2 simple): openai/gpt-oss-20b.
   Strong model: openai/gpt-oss-120b. Both IDs must stay configurable via .env.
 - Benchmark: Spider development split, 75 questions (NOT 50, NOT 200), seed 42, configurable
   size, one fixed manifest shared by A0, A1 and A2. The 75 limit applies only to the offline
@@ -41,10 +40,9 @@ Decisions already made:
 1. PRODUCT BEHAVIOUR
 ======================================================================
 A live user can: select one database from the configured registry, enter a free-text
-question, submit it, see whether it was treated as a database or general question, see
-generated SQL and real execution results for database questions, see a normal answer for
-general questions, and see clear errors (unanswerable by schema, quota exhausted, failed
-request). Example prompts may be shown as suggestions but must not restrict input.
+database question, submit it, see generated SQL and real execution results, and see clear
+errors (unsupported question, unanswerable by schema, quota exhausted, failed request).
+Example prompts may be shown as suggestions but must not restrict input.
 
 Behaviour examples:
 - Answerable database question ("Which department has the highest average salary?"):
@@ -55,8 +53,8 @@ Behaviour examples:
   selected database does not contain the required information. Do not invent columns or SQL.
 - Live external data ("Show the weather in Pune"): there is no live-data integration, so say
   it cannot retrieve live data. Never invent current facts.
-- General question ("Explain supervised vs unsupervised learning"): classify general, send to
-  the configured model, return a normal answer, no database inspection, no SQL, record usage.
+- Unsupported question ("Explain supervised vs unsupervised learning"): reject with the
+  database-query-only message, no database inspection, no SQL, no model call.
 - Ambiguous ("Show the best one"): ask a short clarification instead of guessing.
 
 The app must not: restrict users to Spider questions; treat all English as SQL; send unrelated
@@ -69,7 +67,7 @@ model IDs; expose the API key to a browser; silently add databases, services or 
 2. ARCHITECTURE
 ======================================================================
 Request flow: FastAPI validation -> request coordinator -> intent decision (database /
-general / unclear). General path: Groq client -> answer -> usage ledger. Database path:
+unsupported / unclear). Unsupported path: friendly rejection without model call. Database path:
 database registry -> schema inspection/cache -> schema relevance and answerability ->
 configuration (A0/A1/A2) -> model routing (A2 only) -> SQL generation or plan -> SQLGlot
 validation -> read-only SQLite execution -> bounded repair/escalation -> result formatting ->
@@ -78,7 +76,7 @@ usage ledger.
 Responsibilities (a component must not do what is in brackets):
 - API layer: validate input, return response [hold API keys client-side].
 - Request coordinator: orchestrate [become one giant function].
-- Intent decision: choose database/general/unclear [use an extra LLM call if deterministic
+- Intent decision: choose database/unsupported/unclear [use an extra LLM call if deterministic
   logic suffices; add a model call only if tests show it is needed and I approve].
 - Schema inspector: read SQLite schema and foreign keys [guess schema].
 - Schema selector: find relevant tables/columns [omit required join relationships].
@@ -88,17 +86,15 @@ Responsibilities (a component must not do what is in brackets):
 - SQL validator: enforce safe SQL [trust model output].
 - SQLite executor: run validated SQL read-only [execute writes or multiple statements].
 - Repair handler: repair a failed query within a fixed cap [loop without limit].
-- General answer handler: answer non-database questions [access the database].
 - Usage ledger: record model, tokens, latency, error, route [store secrets].
 - Benchmark evaluator: compare against gold data [leak gold SQL into generation].
 
-Intent decision output is structured: intent in {database, general, unclear}, confidence
+Intent decision output is structured: intent in {database, unsupported, unclear}, confidence
 (internal heuristic only, never presented as a calibrated probability), reason,
 clarification_question. Rules: list/count/filter/compare/aggregate/rank/summarize requests
 about records in the selected database are database questions; conceptual questions (for
-example "What is normalization?") are general unless they explicitly ask about the selected
-database; mixed requests: answer the general part and ask whether to also run a database query;
-live external data without integration: explain the limitation; unanswerable by schema: return
+example "What is normalization?") are unsupported unless they explicitly ask about the selected
+database; live external data without integration: reject as unsupported; unanswerable by schema: return
 a schema-grounded unsupported response, never fabricated SQL. Cover intent with unit tests for
 paraphrases, ambiguous, mixed and unrelated inputs.
 
@@ -113,7 +109,7 @@ Environment (placeholders only in .env.example):
 Model IDs can change: keep them configurable and record the date they were last tested.
 
 Small model: straightforward questions, simple filters/projections, basic counts and
-aggregations, low-complexity A2 requests, general questions by default.
+aggregations, low-complexity A2 requests.
 Strong model: multi-table questions with several joins, nested queries, complex aggregations,
 questions needing careful interpretation, A2 escalation after a defined small-model failure.
 Do not assume the strong model is always more accurate; measure it.
@@ -126,9 +122,6 @@ execution check -> escalate ONCE to the strong model. Do NOT escalate for: schem
 requests, unsafe SQL requests, authentication failure, exhausted quota, or provider outage
 with no retry budget. Record routing reason, initial model, final model and escalation. The
 router is deterministic and unit-testable and never calls both models for every question.
-
-General questions: one model per request (default small, optional strong via config). Never
-claim live web access or real-time data.
 
 Key and model smoke test (scripts/check_groq.py): load GROQ_API_KEY from .env and fail if
 missing; optionally list models; make one tiny completion to each model (prompt "Reply with
@@ -155,7 +148,7 @@ small->strong fallback only for recoverable generation/validation problems and o
 strong model has budget left (it is not a fix for account-wide exhaustion).
 
 Usage ledger (JSONL, one record per model request): request_id (uuid), timestamp_utc, path
-(database/general), configuration, model, routing_reason, escalated, attempt, prompt_tokens,
+(database), configuration, model, routing_reason, escalated, attempt, prompt_tokens,
 completion_tokens, total_tokens, latency_ms, status, error_type. Use real Groq usage values;
 if usage is missing store null, never invent it. Never log API keys, authorization headers or
 sensitive prompts. Benchmark records additionally hold question_id, db_id, generated_sql,
@@ -249,12 +242,12 @@ features, but safety validation and read-only execution are still mandatory.
 GET /health: status, provider, models_configured, database_registry_loaded. Never return the
 key and never make a model call.
 GET /api/databases: configured database IDs and safe display names only, no filesystem paths.
-POST /api/query: request {question, database_id, configuration in A0|A1|A2}. database_id may
-be optional for general questions; general requests are routed separately and identified in the
-response. Database response fields: request_id, intent, configuration, model_used,
+POST /api/query: request {question, database_id, configuration in A0|A1|A2}. database_id is
+required. Database response fields: request_id, intent, configuration, model_used,
 routing_reason, escalated, status, sql, columns, rows, row_count, truncated, latency_ms,
-error. General response fields: request_id, intent=general, model_used, status, answer,
-latency_ms, error. Unsupported-schema response: intent database, status unsupported, sql null,
+error. Unsupported-question response: intent database, status unsupported, sql null,
+rows empty, error {code UNSUPPORTED_QUESTION, message}. Unsupported-schema response:
+intent database, status unsupported, sql null,
 rows empty, error {code SCHEMA_CANNOT_ANSWER, message}. Real responses contain real executed
 rows, never placeholders. Do not add polling or job queues unless a need is demonstrated.
 Diagnostics (token usage, model tests, account limits) are never public.
@@ -266,7 +259,7 @@ add a request ID, consistent error shape.
 8. REPOSITORY LAYOUT (adapt to the existing repo; create only what the current phase needs)
 ======================================================================
 app/main.py; app/api/{routes.py,schemas.py}; app/core/{config.py,errors.py,logging_config.py};
-app/services/{coordinator,intent,general_qa,schema_inspector,schema_selector,query_planner,
+app/services/{coordinator,intent,schema_inspector,schema_selector,query_planner,
 sql_generator,sql_validator,sql_executor,model_router,repair,result_formatter}.py;
 app/providers/{groq_client.py,api_budget.py}; app/evaluation/{dataset,evaluator,runner,
 metrics}.py; app/storage/usage_ledger.py; scripts/{inspect_spider,check_groq,run_smoke,
@@ -277,7 +270,7 @@ docs/{ARCHITECTURE,API,EQUIVALENCE,SECURITY,RESULTS}.md; pyproject.toml; .env.ex
 ======================================================================
 9. ENVIRONMENT AND DEPENDENCIES
 ======================================================================
-.env.example (placeholders only): APP_ENV=development, APP_HOST=127.0.0.1, APP_PORT=8000,
+.env.example (placeholders only): APP_ENV=development, APP_HOST=127.0.0.1, APP_PORT=8001,
 LLM_PROVIDER=groq, GROQ_API_KEY=, SMALL_MODEL=openai/gpt-oss-20b,
 STRONG_MODEL=openai/gpt-oss-120b, SPIDER_DIR=data/spider, DEFAULT_CONFIGURATION=A2,
 MAX_QUESTION_CHARS=1000, MAX_RESULT_ROWS=200, SQL_TIMEOUT_SECONDS=5, MAX_REPAIR_ATTEMPTS=2,
@@ -313,7 +306,7 @@ correctness; never drop failed questions from the denominator without explanatio
 11. TESTS
 ======================================================================
 Unit: configuration (missing key detected, model IDs configurable, invalid limits rejected,
-secrets absent from repr/logs); intent (database, general, ambiguous, mixed, live-data);
+secrets absent from repr/logs); intent (database, unsupported, ambiguous, live-data);
 schema inspector (tables, columns, PKs, FKs, empty DB, missing DB, cache invalidation);
 selector/graph (relevant tables, direct join, multi-hop, multiple paths, disconnected,
 inferred relations marked); SQL validator (accept SELECT and read-only CTE; reject INSERT/
@@ -325,8 +318,8 @@ one escalation); Groq client and budget (success, token usage captured, 429, Ret
 daily budget exhaustion, auth error, unknown model, transient 5xx, retry cap, no key in logs);
 evaluator (ordered, unordered multiset, duplicates, NULLs, tolerance, gold-vs-gold 100%).
 Integration (mocked provider by default; real Groq calls are separate "live" tests needing my
-approval): health, database registry, general question returns an answer with no SQL
-execution, database question returns SQL and real rows, unsupported schema returns no SQL and
+approval): health, database registry, unsupported question rejected without model call,
+database question returns SQL and real rows, unsupported schema returns no SQL and
 a reason, invalid SQL never executes, consistent error shapes, request ID present, usage
 recorded.
 Security: no arbitrary filesystem paths, no writes to SQLite, injection attempts rejected,
@@ -368,11 +361,11 @@ tests. Build with mocks only, then STOP so I can add my key and approve the tiny
 both models. Acceptance: explicit success/failure evidence per model, no key logged, 429 and
 quota errors distinguished where possible, retry cap and daily budget work. If either model
 fails, do not proceed to the benchmark.
-Phase 5 - Intent and general path: deterministic intent decision, database/general/unclear,
-general answer handler, general path never calls SQL generation or execution, honest handling
-of live-data requests, response contracts, usage tracking. Keep it minimal. Acceptance:
-"Explain SQL joins" gets a normal answer; "List all employees" enters the database path;
-"What is the weather now?" does not fabricate weather; tests pass.
+Phase 5 - Intent and unsupported-question boundary: deterministic intent decision,
+database/unsupported/unclear, unsupported questions rejected without model calls or database
+inspection, response contracts, usage tracking. Keep it minimal. Acceptance:
+"Explain SQL joins" is rejected; "List all employees" enters the database path;
+"What is the weather now?" is rejected; tests pass.
 Phase 6 - A0: bounded schema prompt, SQL generation, validation and execution through the
 mandatory safety components, record model and execution data, mocked integration tests.
 Acceptance: one database question generates and executes SQL, unsupported schema reported,
@@ -418,8 +411,8 @@ environment, do not claim deployment until a real health check succeeds.
 ======================================================================
 Before every live benchmark stage: check current Groq console limits and remaining quota;
 estimate calls (A0 about one generation per question plus approved repairs; A1 planner plus
-generation, keep the plan compact; A2 usually one call plus at most one escalation; general
-questions one call); use measured token consumption from smoke tests, not guessed averages; set
+generation, keep the plan compact; A2 usually one call plus at most one escalation); use
+measured token consumption from smoke tests, not guessed averages; set
 a hard application budget; keep a reserve for debugging; stop when the budget is reached;
 persist completed work so reruns never duplicate calls. Never claim 75 questions will fit the
 quota; actual use varies with schema size, output length and repair/escalation.
@@ -427,8 +420,8 @@ quota; actual use varies with schema size, output length and repair/escalation.
 ======================================================================
 14. DEFINITION OF DONE
 ======================================================================
-Users can enter arbitrary questions and pick a configured database; database questions are
-grounded in the inspected schema; general questions get normal answers without SQL; database
+Users can enter database questions and pick a configured database; database questions are
+grounded in the inspected schema; unsupported questions are rejected without SQL or model calls; database
 questions return SQL and real SQLite results; unsupported questions are reported honestly;
 only validated read-only SQL executes; timeout and row limit work; the Groq key is
 backend-only; both model IDs tested with my key; rate limits, retries, concurrency and daily
@@ -453,7 +446,7 @@ limitations; no unapproved technology was added.
 7. Keep SQLite as the execution engine. Every database result comes from real safe execution.
 8. Keep model IDs configurable. If Groq no longer supports an ID, stop and report; do not
    substitute silently.
-9. Keep the general path distinct from the NL-to-SQL path.
+9. Keep unsupported-question rejection distinct from the NL-to-SQL path.
 10. Do not change git remotes, push, publish secrets, deploy or overwrite my data without
     explicit approval.
 11. Token saving: after the first read do not re-read all of PLAN.md, read only the current

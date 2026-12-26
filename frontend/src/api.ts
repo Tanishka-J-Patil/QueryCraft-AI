@@ -16,7 +16,7 @@ export async function fetchDatabases(): Promise<DatabaseInfo[]> {
 
 export async function executeQuery(
   question: string,
-  databaseId?: string,
+  databaseId: string,
   configuration: "A0" | "A1" | "A2" = "A2"
 ): Promise<DatabaseQueryResponse> {
   const res = await fetch("/api/query", {
@@ -24,7 +24,7 @@ export async function executeQuery(
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
       question,
-      database_id: databaseId || null,
+      database_id: databaseId,
       configuration,
     }),
   });

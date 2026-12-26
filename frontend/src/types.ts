@@ -25,7 +25,7 @@ export interface TrajectoryStep {
 
 export interface DatabaseQueryResponse {
   request_id: string;
-  intent: "database" | "general";
+  intent: "database";
   configuration: "A0" | "A1" | "A2";
   model_used: string;
   routing_reason?: string | null;
@@ -45,7 +45,6 @@ export interface DatabaseQueryResponse {
     code: string;
     message: string;
   } | null;
-  answer?: string | null;
 }
 
 export interface BenchmarkSummaryItem {

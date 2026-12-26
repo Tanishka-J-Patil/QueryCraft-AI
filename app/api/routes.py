@@ -3,20 +3,19 @@ app/api/routes.py
 
 FastAPI route handlers for QueryCraft AI.
 Endpoints:
-- POST /api/query: Natural-language query interface (handles DB and general questions)
+- POST /api/query: Natural-language database query interface
 """
 from __future__ import annotations
 
 import json
 import logging
 from pathlib import Path
+
+import sqlglot
 from fastapi import APIRouter
 from fastapi.responses import JSONResponse
-import sqlglot
 
 from app.api.schemas import (
-    DatabaseQueryResponse,
-    GeneralResponse,
     QueryRequest,
     SecurityValidateRequest,
     SecurityValidateResponse,

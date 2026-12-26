@@ -4,11 +4,11 @@
 
 ## Overview
 
-QueryCraft AI is a FastAPI-backed natural-language database assistant.  
-It supports two **fully separate** request paths:
+QueryCraft AI is a FastAPI-backed natural-language database assistant.
+It accepts only database-query requests:
 
 1. **NL-to-SQL path** — inspects a real SQLite schema, generates validated SQL, executes read-only, returns actual rows.
-2. **General-answer path** — answers conceptual/conversational questions via the LLM; never touches the database.
+2. **Unsupported-question path** — rejects conceptual/conversational questions without invoking an LLM.
 
 Three configurations are compared: **A0** (direct baseline), **A1** (schema-aware pipeline), **A2** (cost-aware routing).
 
@@ -26,9 +26,9 @@ FastAPI (validate input, attach request_id)
 Request Coordinator
   │
   ├─► Intent Decision (deterministic rules)
-  │       ├── general  ──► General Answer Handler ──► Groq Client ──► Usage Ledger
-  │       ├── unclear  ──► Clarification response
-  │       └── database ──► Database path (below)
+  │       ├── unsupported ──► Friendly rejection (no model call)
+  │       ├── unclear     ──► Clarification response
+  │       └── database    ──► Database path (below)
   │
   └─► Database Path
         ├── Database Registry (ID → trusted path)
@@ -57,7 +57,7 @@ Request Coordinator
 |---|---|---|
 | API layer | Validate input, return response | Hold API keys client-side |
 | Request coordinator | Orchestrate | Become one giant function |
-| Intent decision | Classify database / general / unclear | Use an LLM call if deterministic logic suffices |
+| Intent decision | Classify database / unsupported / unclear | Use an LLM call for intent validation |
 | Schema inspector | Read SQLite schema + FKs, cache by mtime/hash | Guess schema |
 | Schema selector | Pick relevant tables/columns | Omit required joins |
 | Query planner (A1) | Build structured plan | Execute SQL |
@@ -66,7 +66,6 @@ Request Coordinator
 | SQL validator | Enforce safe read-only SQL (SQLGlot AST) | Trust model output |
 | SQLite executor | Run one validated SELECT read-only | Execute writes or multiple statements |
 | Repair handler | Retry within fixed cap (max 2) | Loop without limit |
-| General answer handler | Answer non-database questions | Access the database |
 | Usage ledger | Record model, tokens, latency, error, route | Store secrets |
 | Benchmark evaluator | Compare generated vs gold results | Leak gold SQL into generation |
 
@@ -90,7 +89,7 @@ QueryCraft-AI/
 │   ├── main.py
 │   ├── api/          routes.py, schemas.py
 │   ├── core/         config.py, errors.py, logging_config.py
-│   ├── services/     coordinator, intent, general_qa, schema_inspector,
+│   ├── services/     coordinator, intent, schema_inspector,
 │   │                 schema_selector, query_planner, sql_generator,
 │   │                 sql_validator, sql_executor, model_router,
 │   │                 repair, result_formatter
@@ -132,7 +131,7 @@ data/spider/
 
 | Role | Model ID | Used by |
 |---|---|---|
-| Small | `openai/gpt-oss-20b` | A0, A1, A2 simple, general questions |
+| Small | `openai/gpt-oss-20b` | A0, A1, A2 simple |
 | Strong | `openai/gpt-oss-120b` | A2 complex, A2 escalation |
 
 Both IDs are configurable via `.env`. Rate limit snapshot (2026-11-17): 30 req/min, 1,000 req/day, 8,000 tok/min, 200,000 tok/day — treat as dated observation.

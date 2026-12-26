@@ -3,7 +3,7 @@ from __future__ import annotations
 from functools import lru_cache
 from typing import Literal
 
-from pydantic import SecretStr, field_validator, Field
+from pydantic import SecretStr, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -16,7 +16,7 @@ class Settings(BaseSettings):
 
     app_env: str = "development"
     app_host: str = "127.0.0.1"
-    app_port: int = 8000
+    app_port: int = 8001
     llm_provider: str = "groq"
     groq_api_key: SecretStr = SecretStr("")
     llm_reasoning_effort: str = "low"

@@ -1,6 +1,6 @@
 """
 Unit tests for deterministic intent classification — Phase 5.
-Covers database questions, general questions, ambiguous/unclear inputs,
+Covers database questions, unsupported questions, ambiguous/unclear inputs,
 live data requests, and paraphrases.
 """
 from __future__ import annotations
@@ -26,7 +26,7 @@ def test_database_questions():
         assert res.is_live_data_request is False
 
 
-def test_conceptual_general_questions():
+def test_conceptual_questions_are_unsupported():
     cases = [
         "Explain supervised vs unsupervised learning",
         "What is normalization?",
@@ -37,7 +37,7 @@ def test_conceptual_general_questions():
     ]
     for q in cases:
         res = classify_intent(q, has_selected_database=True)
-        assert res.intent == "general", f"Failed for query: {q}"
+        assert res.intent == "unsupported", f"Failed for query: {q}"
         assert res.is_live_data_request is False
 
 
@@ -51,7 +51,7 @@ def test_live_data_requests():
     ]
     for q in cases:
         res = classify_intent(q, has_selected_database=True)
-        assert res.intent == "general"
+        assert res.intent == "unsupported"
         assert res.is_live_data_request is True
         assert "live" in res.reason.lower() or "external" in res.reason.lower()
 
@@ -102,11 +102,11 @@ def test_database_starting_phrases_reach_database_path(question, table_names, co
     "question",
     ["What is machine learning?", "hello", "Thanks"],
 )
-def test_clear_general_requests_stay_general(question):
+def test_clear_unrelated_requests_are_unsupported(question):
     res = classify_intent(
         question,
         has_selected_database=True,
         known_table_names=["employee"],
         known_column_names=["name"],
     )
-    assert res.intent == "general"
+    assert res.intent == "unsupported"

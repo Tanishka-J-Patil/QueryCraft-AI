@@ -18,6 +18,7 @@ def test_all_error_codes_exist() -> None:
         "MODEL_UNAVAILABLE",
         "MODEL_PROVIDER_ERROR",
         "INTENT_UNCLEAR",
+        "UNSUPPORTED_QUESTION",
         "SCHEMA_CANNOT_ANSWER",
         "PLANNER_FAILED"
     }

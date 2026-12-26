@@ -73,16 +73,6 @@ class SecurityValidateResponse(BaseModel):
     message: str | None = None
 
 
-class GeneralResponse(BaseModel):
-    request_id: str
-    intent: Literal["general"] = "general"
-    model_used: str
-    status: str
-    answer: str | None
-    latency_ms: float
-    error: ErrorDetail | None
-
-
 class HealthResponse(BaseModel):
     status: str
     provider: str

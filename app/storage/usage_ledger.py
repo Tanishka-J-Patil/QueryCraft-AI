@@ -10,7 +10,6 @@ import json
 import logging
 import threading
 from dataclasses import asdict, dataclass
-from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
@@ -23,8 +22,8 @@ logger = logging.getLogger(__name__)
 class UsageRecord:
     request_id: str
     timestamp_utc: str
-    path: str                   # "database" | "general"
-    configuration: str          # "A0" | "A1" | "A2" | "general"
+    path: str                   # "database"
+    configuration: str          # "A0" | "A1" | "A2"
     model: str
     routing_reason: str | None
     escalated: bool

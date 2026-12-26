@@ -84,9 +84,7 @@ export function Trajectories() {
           setDbState("empty");
         } else {
           setDbState("loaded");
-          // Default to concert_singer if available, else first database
-          const foundDefault = dbs.find((d) => d.id === "concert_singer") || dbs[0];
-          setSelectedDb(foundDefault.id);
+          setSelectedDb("");
         }
       })
       .catch((err) => {
@@ -288,17 +286,27 @@ export function Trajectories() {
               )}
 
               {dbState === "loaded" && (
-                <select
-                  value={selectedDb}
-                  onChange={(e) => setSelectedDb(e.target.value)}
-                  className="w-full text-xs bg-slate-50 border border-slate-300 rounded-lg p-2.5 text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition-all"
-                >
-                  {databases.map((db) => (
-                    <option key={db.id} value={db.id}>
-                      {db.display_name}
+                <>
+                  <select
+                    value={selectedDb}
+                    onChange={(e) => setSelectedDb(e.target.value)}
+                    className="w-full text-xs bg-slate-50 border border-slate-300 rounded-lg p-2.5 text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition-all"
+                  >
+                    <option value="" disabled>
+                      Select a database
                     </option>
-                  ))}
-                </select>
+                    {databases.map((db) => (
+                      <option key={db.id} value={db.id}>
+                        {db.display_name}
+                      </option>
+                    ))}
+                  </select>
+                  {!selectedDb && (
+                    <p className="mt-1.5 text-[11px] text-amber-700">
+                      Please select a database before running a query.
+                    </p>
+                  )}
+                </>
               )}
             </div>
 
@@ -463,7 +471,7 @@ export function Trajectories() {
                       ? "The query ran but no rows matched. This database may have no data for this question."
                       : `Found ${response.row_count} row${response.row_count === 1 ? "" : "s"}.`
                     : response.status === "unsupported"
-                      ? "This database may not have the information needed to answer that question."
+                      ? response.error?.message || "This question is not supported."
                       : friendlyError(response.error?.code, response.error?.message)}
                 </p>
               </div>

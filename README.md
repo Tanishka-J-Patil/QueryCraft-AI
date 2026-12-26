@@ -1,6 +1,6 @@
 # QueryCraft AI 🔍⚡
 
-> **Intelligent, Cost-Aware Natural Language Database Assistant & Technical QA Engine**
+> **Intelligent, Cost-Aware Natural Language to SQL Assistant**
 
 QueryCraft AI is a production-grade, API-backed natural language query assistant for SQLite databases. Built on FastAPI and powered by Groq's open-weights model inference (`openai/gpt-oss-20b` and `openai/gpt-oss-120b`), QueryCraft AI combines schema-aware graph planning, SQL AST safety validation, and automated self-repair with cost-optimized model routing.
 
@@ -8,9 +8,9 @@ QueryCraft AI is a production-grade, API-backed natural language query assistant
 
 ## 🌟 Key Highlights
 
-- **Dual-Path Intent Routing**:
-  - **Database Path (`database`)**: Automatically discovers SQLite schemas, resolves multi-table foreign key relationships, generates syntactically valid SQLite queries, enforces read-only execution, and returns structured row sets.
-  - **General QA Path (`general`)**: Answers database theory and technical questions (e.g. normalization, indexing, query optimization) with **zero database access**. Honestly refuses live/real-time external data queries (e.g., weather, live stocks).
+- **Database-Only Intent Boundary**:
+  - **Database Query Path (`database`)**: Automatically discovers SQLite schemas, resolves multi-table foreign key relationships, generates syntactically valid SQLite queries, enforces read-only execution, and returns structured row sets.
+  - **Unsupported Question Rejection**: Conceptual, conversational, and unrelated questions are rejected with a friendly database-query-only message without invoking an LLM.
 - **Three Pipeline Configurations**:
   - **`A0` Direct Baseline**: Schema-bounded prompt directly to the small model (`gpt-oss-20b`).
   - **`A1` Schema-Aware Pipeline**: Lexical schema pruning, BFS shortest-path join graph resolver, structured `QueryPlan` validation, AST checking, and bounded self-repair (max 2 attempts).
@@ -35,16 +35,16 @@ User Question
       │
       ▼
 ┌───────────────────────────────┐
-│     Intent Classifier         │
-└──────┬─────────────────┬──────┘
-       │                 │
-       ▼ (general)       ▼ (database)
-┌──────────────┐   ┌────────────────────────────────┐
-│  General QA  │   │     Selected Configuration     │
-│ (Zero DB)    │   │      ┌────┬────┬────┐          │
-└──────────────┘   │      │ A0 │ A1 │ A2 │          │
-                   │      └────┴────┴────┘          │
-                   └─────────────┬──────────────────┘
+│   Database Intent Validator   │
+└───────────────┬───────────────┘
+               │
+               ▼
+┌────────────────────────────────┐
+│     Selected Configuration     │
+│      ┌────┬────┬────┐          │
+│      │ A0 │ A1 │ A2 │          │
+│      └────┴────┴────┘          │
+└─────────────┬──────────────────┘
                                  │
                                  ▼
                    ┌────────────────────────────────┐
@@ -109,18 +109,18 @@ npm run build
 cd ..
 
 # 2. Start the FastAPI backend
-uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
+uvicorn app.main:app --reload --host 127.0.0.1 --port 8001
 ```
 Open your browser at:
-- **QueryCraft Studio (Trajectory Explorer, Analytics, Security Lab)**: `http://127.0.0.1:8000/`
-- **Benchmark Replay Viewer**: `http://127.0.0.1:8000/replay/`
-- **Interactive Swagger Docs**: `http://127.0.0.1:8000/docs`
+- **QueryCraft Studio (Trajectory Explorer, Analytics, Security Lab)**: `http://127.0.0.1:8001/`
+- **Benchmark Replay Viewer**: `http://127.0.0.1:8001/replay/`
+- **Interactive Swagger Docs**: `http://127.0.0.1:8001/docs`
 
 #### Option B: Frontend Development Mode
-Run the Vite dev server with hot reload (proxies API requests to port 8000):
+Run the Vite dev server with hot reload (proxies API requests to port 8001):
 ```bash
 # Terminal 1 (Backend):
-uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
+uvicorn app.main:app --reload --host 127.0.0.1 --port 8001
 
 # Terminal 2 (Frontend):
 cd frontend
@@ -134,17 +134,17 @@ Open `http://127.0.0.1:5173/` in your browser.
 
 ### Health Check
 ```bash
-curl -X GET http://127.0.0.1:8000/health
+curl -X GET http://127.0.0.1:8001/health
 ```
 
 ### List Registered Databases
 ```bash
-curl -X GET http://127.0.0.1:8000/api/databases
+curl -X GET http://127.0.0.1:8001/api/databases
 ```
 
 ### Querying a Database
 ```bash
-curl -X POST http://127.0.0.1:8000/api/query \
+curl -X POST http://127.0.0.1:8001/api/query \
   -H "Content-Type: application/json" \
   -d '{
     "question": "What is the average age of all singers?",
@@ -152,17 +152,6 @@ curl -X POST http://127.0.0.1:8000/api/query \
     "configuration": "A2"
   }'
 ```
-
-### Asking a General Conceptual Question
-```bash
-curl -X POST http://127.0.0.1:8000/api/query \
-  -H "Content-Type: application/json" \
-  -d '{
-    "question": "Explain the difference between clustered and non-clustered indexes."
-  }'
-```
-
----
 
 ## 🧪 Testing
 

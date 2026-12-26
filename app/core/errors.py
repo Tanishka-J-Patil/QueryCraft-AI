@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from enum import Enum
 
 
@@ -18,6 +18,7 @@ class ErrorCode(str, Enum):
     MODEL_UNAVAILABLE = "MODEL_UNAVAILABLE"
     MODEL_PROVIDER_ERROR = "MODEL_PROVIDER_ERROR"
     INTENT_UNCLEAR = "INTENT_UNCLEAR"
+    UNSUPPORTED_QUESTION = "UNSUPPORTED_QUESTION"
     SCHEMA_CANNOT_ANSWER = "SCHEMA_CANNOT_ANSWER"
     PLANNER_FAILED = "PLANNER_FAILED"
 

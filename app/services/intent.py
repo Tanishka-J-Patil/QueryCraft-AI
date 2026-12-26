@@ -4,7 +4,7 @@ app/services/intent.py
 Deterministic intent classifier for QueryCraft AI.
 Classifies user questions into:
 - 'database': requests to list/count/filter/compare/aggregate/rank/summarize database records.
-- 'general': conceptual, conversational, or educational questions (never touches SQL/DB).
+- 'unsupported': conceptual, conversational, or unrelated questions.
 - 'unclear': ambiguous requests lacking sufficient context to proceed safely.
 
 Also detects live external data requests (e.g. current weather, live stock prices).
@@ -16,7 +16,7 @@ import re
 from dataclasses import dataclass
 from typing import Literal
 
-IntentType = Literal["database", "general", "unclear"]
+IntentType = Literal["database", "unsupported", "unclear"]
 
 
 @dataclass
@@ -89,18 +89,18 @@ def classify_intent(
     )
     if greeting_or_thanks.search(q_lower):
         return IntentResult(
-            intent="general",
+            intent="unsupported",
             confidence=0.95,
-            reason="Greeting or thanks is not a database request.",
+            reason="Greeting or thanks is not a database-query request.",
         )
 
     # 1. Check live external data requests
     for pat in _LIVE_DATA_PATTERNS:
         if re.search(pat, q_lower):
             return IntentResult(
-                intent="general",
+                intent="unsupported",
                 confidence=0.95,
-                reason="Live external data requested without real-time API integration.",
+                reason="Live external data is not available through the database-query application.",
                 is_live_data_request=True,
             )
 
@@ -153,7 +153,7 @@ def classify_intent(
             reason="Database-action wording indicates a request to inspect selected database records.",
         )
 
-    # If it asks "What is normalization?", it is general.
+    # If it asks "What is normalization?", it is unsupported.
     # But if it asks "What is the average salary in the department table?", it's database.
     if is_conceptual:
         # Check if it also asks for specific database records
@@ -167,9 +167,9 @@ def classify_intent(
                     reason="Aggregation or record lookup about database entities.",
                 )
         return IntentResult(
-            intent="general",
+            intent="unsupported",
             confidence=0.90,
-            reason="Conceptual or general knowledge question unrelated to database records.",
+            reason="Conceptual or unrelated question is not a database-query request.",
         )
 
     # 5. Check database query cues
@@ -193,11 +193,11 @@ def classify_intent(
         return IntentResult(
             intent="database",
             confidence=0.60,
-            reason="Question submitted against selected database without strong general cues.",
+            reason="Question submitted against selected database without strong database cues.",
         )
 
     return IntentResult(
-        intent="general",
+        intent="unsupported",
         confidence=0.70,
-        reason="General input without specific database context.",
+        reason="Input does not request information from the selected database.",
     )
