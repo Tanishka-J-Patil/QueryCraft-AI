@@ -172,7 +172,11 @@ def execute_pipeline_a1(
             "title": "Structured Query Plan Construction",
             "status": plan_status,
             "detail": plan_detail,
-            "duration_ms": plan.duration_ms,
+            "duration_ms": (
+                plan.duration_ms
+                if plan.duration_ms is not None
+                else round((time.monotonic() - planning_started) * 1000, 2)
+            ),
             "input": {"question": question, "relevant_tables": selected_schema.relevant_tables},
             "output": plan.model_dump(),
         })
@@ -397,12 +401,13 @@ def execute_pipeline_a1(
         failure_message = val_res.error_message or "Generated SQL failed validation."
         # Invalid SQL -> attempt repair
         logger.info("A1 validation failed: %s. Triggering bounded repair.", val_res.error_message)
+        validation_failed_started = time.monotonic()
         trajectory.append({
             "step": "validation_failed",
             "title": "Initial SQL Validation Failed",
             "status": "error",
             "detail": f"Validation error: {val_res.error_message}. Triggering bounded repair.",
-            "duration_ms": None,
+            "duration_ms": round((time.monotonic() - validation_failed_started) * 1000, 2),
             "input": {"sql": raw_sql},
             "output": {"error": val_res.error_message},
         })

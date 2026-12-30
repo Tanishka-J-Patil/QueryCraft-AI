@@ -84,6 +84,13 @@ def test_a0_successful_query_execution(test_db, tmp_path):
     assert len(res.rows) == 2
     assert res.rows[0] == ["Alice", 95000.0]
     assert res.rows[1] == ["Bob", 80000.0]
+    durations = {step["step"]: step["duration_ms"] for step in res.trajectory}
+    assert durations["generation"] is not None
+    assert durations["generation"] >= 0
+    assert durations["validation"] is not None
+    assert durations["validation"] >= 0
+    assert durations["execution"] is not None
+    assert durations["execution"] >= 0
     mock_client.complete.assert_called_once()
     assert mock_client.complete.call_args.kwargs["max_tokens"] == 1024
 
@@ -118,6 +125,9 @@ def test_a0_schema_unsupported_rejection(test_db, tmp_path):
     assert res.status == "unsupported"
     assert res.error_code == ErrorCode.SCHEMA_CANNOT_ANSWER
     assert "passport" in res.error_message.lower()
+    schema_check = next(step for step in res.trajectory if step["step"] == "schema_check")
+    assert schema_check["duration_ms"] is not None
+    assert schema_check["duration_ms"] >= 0
     assert res.rows == []
 
 

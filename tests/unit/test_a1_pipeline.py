@@ -86,3 +86,45 @@ def test_a1_pipeline_successful_run(company_db, tmp_path):
     for step in ("schema_selection", "query_plan", "sql_generation", "sql_validation", "execution"):
         assert durations[step] is not None
         assert durations[step] >= 0
+
+
+def test_a1_failed_validation_and_repair_steps_have_durations(company_db, tmp_path):
+    settings = Settings(
+        groq_api_key="mock-key",
+        spider_dir=str(tmp_path),
+        usage_ledger_path=str(tmp_path / "usage.jsonl"),
+    )
+    ledger = UsageLedger(settings.usage_ledger_path)
+    schema = get_inspector().inspect("comp", company_db)
+    plan_json = json.dumps({
+        "intent": "Find employees",
+        "tables": ["employee"],
+        "columns": ["employee.name"],
+        "joins": [],
+        "filters": [],
+        "group_by": [],
+        "aggregations": [],
+        "order_by": [],
+        "limit": None,
+    })
+
+    mock_client = MagicMock(spec=GroqClient)
+    mock_client.complete.side_effect = [
+        CompletionResult(content=plan_json, model=settings.small_model, prompt_tokens=40, completion_tokens=20, total_tokens=60, latency_ms=100.0),
+        CompletionResult(content="DELETE FROM employee", model=settings.small_model, prompt_tokens=40, completion_tokens=10, total_tokens=50, latency_ms=100.0),
+        CompletionResult(content="SELECT name FROM employee", model=settings.small_model, prompt_tokens=40, completion_tokens=10, total_tokens=50, latency_ms=100.0),
+    ]
+
+    res = execute_pipeline_a1(
+        "Find employees",
+        schema,
+        settings=settings,
+        groq_client=mock_client,
+        ledger=ledger,
+    )
+
+    timed_steps = {step["step"]: step["duration_ms"] for step in res.trajectory}
+    assert timed_steps["validation_failed"] is not None
+    assert timed_steps["validation_failed"] >= 0
+    assert timed_steps["repair_1"] is not None
+    assert timed_steps["repair_1"] >= 0

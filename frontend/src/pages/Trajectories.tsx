@@ -646,7 +646,9 @@ export function Trajectories() {
                           </div>
 
                           <div className="flex items-center gap-3 text-xs text-slate-500">
-                            {step.duration_ms != null && (
+                            {typeof step.duration_ms === "number" &&
+                              Number.isFinite(step.duration_ms) &&
+                              step.duration_ms >= 0 && (
                               <span className="font-mono text-[11px]">
                                 {step.duration_ms.toFixed(1)} ms
                               </span>

@@ -394,6 +394,9 @@ def test_a2_does_not_escalate_provider_errors_from_repair(
     assert res.model_used == test_settings.small_model
     assert mock_client.complete.call_count == 3
     assert [step["step"] for step in res.trajectory].count("escalation") == 0
+    repair_step = next(step for step in res.trajectory if step["step"] == "repair_1")
+    assert repair_step["duration_ms"] is not None
+    assert repair_step["duration_ms"] >= 0
     records = ledger.read_records()
     assert len(records) == 1
     assert records[0]["configuration"] == "A2"
