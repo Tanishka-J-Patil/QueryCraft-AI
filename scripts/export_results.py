@@ -72,7 +72,13 @@ def export_metrics(
     }
     summary["metadata"] = metadata
 
-   # Save summary in the replay/output directory
+    # Save the summary alongside both the source results and replay data.
+    # Keeping a copy in results_dir preserves the command-line export contract,
+    # while replay_dir allows the replay viewer to load it directly.
+    results_dir.mkdir(parents=True, exist_ok=True)
+    with open(results_dir / "summary.json", "w", encoding="utf-8") as f:
+        json.dump(summary, f, indent=2)
+
     replay_dir.mkdir(parents=True, exist_ok=True)
     with open(replay_dir / "summary.json", "w", encoding="utf-8") as f:
         json.dump(summary, f, indent=2)
